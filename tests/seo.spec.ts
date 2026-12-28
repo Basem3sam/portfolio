@@ -9,7 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
  * the page's own locale-prefixed URL.
  *
  * Trailing slashes: the metadata layer emits the site root WITHOUT one
- * (`https://basemesam.vercel.app`), while the sitemap serialises the same
+ * (`https://basemesam.me`), while the sitemap serialises the same
  * URL WITH one. Both are asserted exactly as the site emits them.
  */
 
@@ -44,7 +44,7 @@ const SITEMAP_AR_ALTERNATES = ["/ar", "/ar/work/trosc", "/ar/links"];
 
 /**
  * The metadata layer emits absolute URLs against `SITE_URL`
- * (https://basemesam.vercel.app), not the test server's origin. Discover
+ * (https://basemesam.me), not the test server's origin. Discover
  * that base from robots.txt so the assertions stay true if the domain
  * ever changes.
  */

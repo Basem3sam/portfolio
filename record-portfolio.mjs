@@ -27,7 +27,7 @@ import { chromium } from "@playwright/test";
 import { mkdir, rm, copyFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 
-const BASE_URL = (process.env.BASE_URL || "https://basemesam.vercel.app").replace(/\/$/, "");
+const BASE_URL = (process.env.BASE_URL || "https://basemesam.me").replace(/\/$/, "");
 const OUT = process.env.OUT || "portfolio-demo";
 const HEADLESS = process.env.HEADLESS === "1";
 const CHANNEL = process.env.CHANNEL || undefined;

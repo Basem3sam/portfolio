@@ -6,7 +6,7 @@
 
 I build production-minded APIs and developer-focused web experiences, with an emphasis on clean architecture, security, and maintainability.
 
-[![Live Portfolio](https://img.shields.io/badge/Portfolio-Live%20Demo-0D9488?style=for-the-badge)](https://basemesam.vercel.app/)
+[![Live Portfolio](https://img.shields.io/badge/Portfolio-Live%20Demo-0D9488?style=for-the-badge)](https://basemesam.me/)
 [![GitHub](https://img.shields.io/badge/GitHub-basem3sam-181717?style=for-the-badge&logo=github)](https://github.com/basem3sam)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/BasemEsam)
 
@@ -38,10 +38,10 @@ The project is built with **Next.js, React, TypeScript, and Tailwind CSS**. It i
 
 | Page                                                        | Description                                         |
 | ----------------------------------------------------------- | --------------------------------------------------- |
-| [Portfolio](https://basemesam.vercel.app/)                  | Main English portfolio                              |
-| [Arabic portfolio](https://basemesam.vercel.app/ar)         | Arabic interface with RTL layout                    |
-| [Links page](https://basemesam.vercel.app/links)            | Quick access to selected profiles and contact links |
-| [Trosc case study](https://basemesam.vercel.app/work/trosc) | Backend project overview and endpoint explorer      |
+| [Portfolio](https://basemesam.me/)                  | Main English portfolio                              |
+| [Arabic portfolio](https://basemesam.me/ar)         | Arabic interface with RTL layout                    |
+| [Links page](https://basemesam.me/links)            | Quick access to selected profiles and contact links |
+| [Trosc case study](https://basemesam.me/work/trosc) | Backend project overview and endpoint explorer      |
 | [Source code](https://github.com/basem3sam/portfolio)       | Browse the repository                               |
 
 > Routes and deployment URLs are based on the project's documented setup. If the deployment domain or route structure changes, update this table accordingly.
@@ -376,7 +376,7 @@ See the portfolio and linked repositories for the latest project details and ava
 
 ## Connect
 
-- **Portfolio:** [basemesam.vercel.app](https://basemesam.vercel.app/)
+- **Portfolio:** [basemesam.me](https://basemesam.me/)
 - **GitHub:** [basem3sam](https://github.com/basem3sam)
 - **LinkedIn:** [Basem Esam](https://linkedin.com/in/BasemEsam)
 - **LeetCode:** [Basem_Esam](https://leetcode.com/u/Basem_Esam/)
