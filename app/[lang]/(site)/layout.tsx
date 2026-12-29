@@ -3,6 +3,7 @@ import EasterEgg from "@/components/easter-egg/EasterEgg";
 import BackToTop from "@/components/layout/BackToTop";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import SectionNav from "@/components/layout/SectionNav";
 import SkipLink from "@/components/layout/SkipLink";
 import LinkPeekHost from "@/components/ui/LinkPeek";
 import CommandPaletteProvider from "@/components/palette/CommandPalette";
@@ -33,6 +34,7 @@ export default async function SiteLayout({ children, params }: SiteLayoutProps) 
         palette={dict.palette}
       />
       {children}
+      <SectionNav label={locale === "ar" ? "أقسام الصفحة" : "Page sections"} />
       <Footer locale={locale} />
       <BackToTop label={dict.nav.backToTop} />
       <EasterEgg locale={locale} />

@@ -53,6 +53,7 @@ type WorkProject = {
 };
 
 const projects: WorkProject[] = [
+  {"id": "unimetrics", "name": "UniMetrics", "status": "production", "provenance": "Team of 5, backend lead", "description": "A KPI platform used across Suez Canal University to evaluate performance against the Ministry of Higher Education model, linking faculties and administrations with the university administration.", "detail": "92 indicators, 93 REST operations and 29 data models, with review workflow, weighted roll-up and Excel/PDF reports.", "tech": ["NestJS", "Prisma", "PostgreSQL", "React", "Docker"], "plate": {"caption": "from entry to report", "path": [{"label": "period", "note": "a reporting period opens"}, {"label": "entry", "note": "forms or Excel import"}, {"label": "review", "note": "submissions are checked", "hot": true}, {"label": "roll-up", "note": "weighted scores"}, {"label": "analytics", "note": "university overview"}, {"label": "reports", "note": "Excel / PDF"}]}, "org": "Suez Canal University", "period": "Nov 2026 – present", "stats": [{"value": "92", "label": "indicators"}, {"value": "30", "label": "organizations"}, {"value": "100+", "label": "REST operations"}, {"value": "29", "label": "data models"}, {"value": "5", "label": "people on the team"}], "actions": ["case"]},
   {
     id: "trosc",
     name: "trosc-backend",
@@ -93,7 +94,7 @@ const projects: WorkProject[] = [
     id: "store-advisor",
     name: "store-advisor",
     status: "development",
-    provenance: "Product build",
+    provenance: "Graduation project",
     description:
       "A cross-source monitoring agent for e-commerce merchants. It connects a store and its ad accounts, runs checks that join data across both, finds problems no single dashboard can see, prices them in dollars, explains them in plain language, and fixes them with the merchant's approval.",
     detail:
@@ -119,8 +120,8 @@ const projects: WorkProject[] = [
     provenance: "Freelance, live site",
     description:
       "A freelance build for a real 3D-printing business: an Arabic-first, RTL storefront and admin dashboard covering orders, custom requests, inventory, printers, customers, reports, and an audit log. Built with React 19, Vite, and Tailwind over a data layer already shaped for the real API.",
-    detail: "The Node.js / Express / MongoDB modular-monolith backend is in development.",
-    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+    detail: "The NestJS backend is in development.",
+    tech: ["React", "Vite", "Tailwind CSS", "NestJS"],
     plate: {
       caption: "arabic-first, right to left",
       groupCaption: "rtl storefront",
@@ -134,6 +135,8 @@ const projects: WorkProject[] = [
     },
     actions: ["live"],
   },
+  {"id": "smartsim", "name": "SmartSim", "status": "academic", "provenance": "Team course project", "description": "An IoT smart-home simulator with its own automation language. I built the backend, rule engine and system design.", "detail": "A hand-written lexer, parser and interpreter, with no eval.", "tech": ["Python", "Flask", "JavaScript"], "plate": {"caption": "rule pipeline", "path": [{"label": "lexer", "note": "rule to tokens"}, {"label": "parser", "note": "tokens to AST"}, {"label": "interpreter", "note": "runs the rule"}]}, "actions": ["repo"]},
+  {"id": "eshteghala", "name": "Eshteghala", "status": "development", "provenance": "Private repository", "description": "A Mafia party game. I work on the backend and manage the project.", "detail": "", "tech": ["NestJS", "TypeScript", "Flutter"], "plate": {"caption": "layers", "path": [{"label": "app", "note": "Flutter"}, {"label": "server", "note": "NestJS"}, {"label": "engine", "note": "TypeScript"}]}},
   {
     id: "laravel",
     name: "laravel-ecommerce-app",
@@ -160,7 +163,7 @@ const projects: WorkProject[] = [
     status: "academic",
     provenance: "Team project, third-year practical exam",
     description:
-      "A hybrid brain-tumor detection pipeline across 6+ CNN-KNN-KMeans ensemble models with OpenCV preprocessing and multi-model consensus scoring, plus data augmentation, cross-validation, and a swappable classifier architecture for reproducible A/B testing.",
+          "Brain-tumor detection from MRI/CT scans, comparing 5 CNN, KNN and K-Means pipelines in a desktop GUI with OpenCV preprocessing.",
     detail: "Team project — third-year practical exam.",
     tech: ["Python", "PyTorch", "CNN", "KNN", "KMeans", "OpenCV"],
     plate: {

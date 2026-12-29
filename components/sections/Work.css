@@ -2712,3 +2712,43 @@ html[data-perf="low"] #work .feat-grain {
     display: none;
   }
 }
+
+/* Two flagships in a row need air between them. */
+#work .feat-wrap + .feat-wrap {
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+/* A flagship with no live site: the pipeline takes the whole art column. */
+#work .feat-art > .depth-b:only-child {
+  align-self: center;
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Cards have 3 to 5 stops: stack them with their notes. The 3-column tile
+   layout is made for six, and stretched short paths into empty pipes. */
+@container trace (max-width: 559.98px) {
+  #work .stage .trace-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(var(--n, 5), minmax(48px, 1fr));
+  }
+
+  #work .stage .trace-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "dot name"
+      "dot note";
+    align-content: center;
+    column-gap: 12px;
+    row-gap: 3px;
+  }
+
+  #work .stage .t-note {
+    display: block;
+    grid-area: note;
+  }
+
+  #work .stage .t-tag {
+    display: none;
+  }
+}

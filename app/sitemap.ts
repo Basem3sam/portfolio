@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { en: string; ar: string; priority: number }[] = [
     { en: "/", ar: "/ar", priority: 1 },
     { en: "/work/trosc", ar: "/ar/work/trosc", priority: 0.9 },
+    { en: "/work/unimetrics", ar: "/ar/work/unimetrics", priority: 0.9 },
     { en: "/links", ar: "/ar/links", priority: 0.6 },
   ];
 

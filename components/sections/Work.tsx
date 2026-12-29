@@ -14,9 +14,10 @@ import {
   GITHUB_URL,
   LARAVEL_REPO_URL,
   NEUROSCAN_REPO_URL,
+  SMARTSIM_REPO_URL,
+  UNIMETRICS_URL,
   TROSC_REPO_URL,
   TROSC_URL,
-  ZABTHALAHAK_BACKEND_REPO_URL,
   ZABTHALAHAK_FRONTEND_REPO_URL,
   ZABTHALAHAK_URL,
 } from "@/data/site";
@@ -40,6 +41,8 @@ type ProjectLinks = {
   /** Several repositories, each with its own label (split frontend / backend). */
   repos?: { href: string; label: "viewFrontend" | "viewBackend" }[];
   live?: string;
+  /** False when the site refuses outside visitors, so a screenshot would show that. */
+  preview?: boolean;
 };
 
 const projectLinks: Record<string, ProjectLinks> = {
@@ -48,9 +51,10 @@ const projectLinks: Record<string, ProjectLinks> = {
     live: ZABTHALAHAK_URL,
     repos: [
       { href: ZABTHALAHAK_FRONTEND_REPO_URL, label: "viewFrontend" },
-      { href: ZABTHALAHAK_BACKEND_REPO_URL, label: "viewBackend" },
     ],
   },
+  unimetrics: { live: UNIMETRICS_URL, preview: false },
+  smartsim: { repo: SMARTSIM_REPO_URL },
   laravel: { repo: LARAVEL_REPO_URL },
   neuroscan: { repo: NEUROSCAN_REPO_URL },
 };
@@ -379,7 +383,7 @@ function Featured({
           <div className="actions">
             <Link
               className="btn btn-primary"
-              href={locale === "ar" ? "/ar/work/trosc" : "/work/trosc"}
+              href={locale === "ar" ? `/ar/work/${project.id}` : `/work/${project.id}`}
             >
               {dict.caseStudy}
               <Icon name="arrowRight" className="size-4 rtl:rotate-180" />
@@ -419,7 +423,7 @@ function Featured({
         </div>
 
         <WorkTilt className="feat-art">
-          {links.live && (
+          {links.live && links.preview !== false && (
             <div className="depth depth-a">
               <div className="art-window">
                 <SitePreview url={links.live} label={dict.viewLive} />
@@ -530,14 +534,18 @@ function Card({
 }
 
 export default function Work({ dict, github, locale }: WorkProps) {
-  const [featured, ...rest] = dict.projects;
+  // The first two projects get the large treatment and a case study page.
+  const featured = dict.projects.slice(0, 2);
+  const rest = dict.projects.slice(2);
 
   return (
     <section id="work" className="sec sec-wash">
       <WorkScroll />
       <SectionHeader number="01" title={dict.title} lead={dict.lead} />
 
-      {featured && <Featured project={featured} dict={dict} locale={locale} />}
+      {featured.map((project) => (
+        <Featured key={project.id} project={project} dict={dict} locale={locale} />
+      ))}
 
       <div className="cards">
         {rest.map((project, index) => (

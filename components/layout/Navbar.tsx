@@ -223,7 +223,7 @@ export default function Navbar({ labels, theme, locale, languageSwitch, palette 
   // The case study is its own route. Its hero is the deep-blue tide band, so
   // the bar keeps light ink over it until the glass capsule takes over, and
   // the Work link is the section the reader is actually in.
-  const onCaseStudy = pathname.endsWith("/work/trosc");
+  const onCaseStudy = /\/work\/(trosc|unimetrics)$/.test(pathname);
   const activeId = onCaseStudy ? "work" : activeSection;
   const activeCurrent = onCaseStudy ? "true" : "page";
   // Off home the menu gains a "Home" row at the top, so every later row's
