@@ -161,7 +161,7 @@ function SectionAnchor({
     ...(ind ? { "data-nav-ind": true } : {}),
   };
 
-  if (isHome) {
+  if (isHome && href !== "#work") {
     return (
       <a
         href={href}
@@ -179,7 +179,12 @@ function SectionAnchor({
 
   // The logo's `#hero` is just "the top of home": link to the clean `/` (or
   // `/ar`) rather than leaving `#hero` on the address bar.
-  const target = href === "#hero" ? homeAnchorHref(locale, "") : homeAnchorHref(locale, href);
+  const target =
+    href === "#work"
+      ? `${locale === "ar" ? "/ar" : ""}/work`
+      : href === "#hero"
+        ? homeAnchorHref(locale, "")
+        : homeAnchorHref(locale, href);
 
   return (
     <Link
@@ -224,7 +229,8 @@ export default function Navbar({ labels, theme, locale, languageSwitch, palette 
   // the bar keeps light ink over it until the glass capsule takes over, and
   // the Work link is the section the reader is actually in.
   const onCaseStudy = /\/work\/(trosc|unimetrics)$/.test(pathname);
-  const activeId = onCaseStudy ? "work" : activeSection;
+  const onWork = /\/work\/?$/.test(pathname);
+  const activeId = onCaseStudy || onWork ? "work" : activeSection;
   const activeCurrent = onCaseStudy ? "true" : "page";
   // Off home the menu gains a "Home" row at the top, so every later row's
   // entrance is staggered one step later.
@@ -610,7 +616,7 @@ export default function Navbar({ labels, theme, locale, languageSwitch, palette 
         className="group/nav fixed inset-x-0 top-0 z-[1030] nav-shell print:hidden"
         aria-label={labels.mainNavigation}
         data-scrolled={scrolled}
-        data-tide={onCaseStudy ? "true" : undefined}
+        data-tide={onCaseStudy || onWork ? "true" : undefined}
         data-menu-open={menuOpen ? "true" : undefined}
         onClick={handleClick}
       >

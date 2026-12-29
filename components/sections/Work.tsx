@@ -3,8 +3,9 @@ import type { CSSProperties } from "react";
 import GitHubProjects from "@/components/github/GitHubProjects";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Link from "next/link";
+import WorkFilter from "@/components/work/WorkFilter";
 import SectionHeader from "@/components/ui/SectionHeader";
-import SitePreview from "@/components/ui/SitePreview";
+import SitePreview, { Screenshot } from "@/components/ui/SitePreview";
 import Spotlight from "@/components/ui/Spotlight";
 import WorkDetails from "@/components/sections/WorkDetails";
 import WorkScroll from "@/components/sections/WorkScroll";
@@ -15,7 +16,8 @@ import {
   LARAVEL_REPO_URL,
   NEUROSCAN_REPO_URL,
   SMARTSIM_REPO_URL,
-  UNIMETRICS_URL,
+  UNIMETRICS_HOST,
+  UNIMETRICS_LOGIN_SHOT,
   TROSC_REPO_URL,
   TROSC_URL,
   ZABTHALAHAK_FRONTEND_REPO_URL,
@@ -43,6 +45,8 @@ type ProjectLinks = {
   live?: string;
   /** False when the site refuses outside visitors, so a screenshot would show that. */
   preview?: boolean;
+  /** A system visitors cannot open: show this screenshot instead of a link. */
+  shot?: { src: string; host: string };
 };
 
 const projectLinks: Record<string, ProjectLinks> = {
@@ -53,11 +57,13 @@ const projectLinks: Record<string, ProjectLinks> = {
       { href: ZABTHALAHAK_FRONTEND_REPO_URL, label: "viewFrontend" },
     ],
   },
-  unimetrics: { live: UNIMETRICS_URL, preview: false },
+  unimetrics: { shot: { src: UNIMETRICS_LOGIN_SHOT, host: UNIMETRICS_HOST } },
   smartsim: { repo: SMARTSIM_REPO_URL },
   laravel: { repo: LARAVEL_REPO_URL },
   neuroscan: { repo: NEUROSCAN_REPO_URL },
 };
+
+const HOME_CARDS = 2;
 
 /** One glyph per state, so the status reads at a glance without a badge. */
 const statusIcons: Record<Project["status"], IconName> = {
@@ -348,7 +354,7 @@ function Featured({
   const { lead, rest } = splitLead(project.description);
 
   return (
-    <div className="feat-wrap" data-px data-pause>
+    <div className="feat-wrap" id={`p-${project.id}`} data-status={project.status} data-px data-pause>
       <Spotlight className="feat spotlight">
         <div className="feat-aurora" aria-hidden="true" />
         <div className="feat-rings" aria-hidden="true" />
@@ -423,6 +429,21 @@ function Featured({
         </div>
 
         <WorkTilt className="feat-art">
+          {links.shot && (
+            <div className="depth depth-a">
+              <div className="art-window">
+                <Screenshot
+                  {...links.shot}
+                  alt={
+                    locale === "ar"
+                      ? "صفحة تسجيل الدخول في UniMetrics"
+                      : "UniMetrics sign-in page (Arabic interface)"
+                  }
+                  note={locale === "ar" ? "دخول لمنسوبي الجامعة فقط" : "University accounts only"}
+                />
+              </div>
+            </div>
+          )}
           {links.live && links.preview !== false && (
             <div className="depth depth-a">
               <div className="art-window">
@@ -486,6 +507,8 @@ function Card({
   return (
     <div
       className="card-wrap"
+      id={`p-${project.id}`}
+      data-status={project.status}
       data-reveal
       data-px
       data-pause
@@ -533,16 +556,34 @@ function Card({
   );
 }
 
-export default function Work({ dict, github, locale }: WorkProps) {
+export default function Work({ dict, github, locale, bare }: WorkProps & { bare?: boolean }) {
   // The first two projects get the large treatment and a case study page.
   const featured = dict.projects.slice(0, 2);
-  const rest = dict.projects.slice(2);
+  const others = dict.projects.slice(2);
+  // Home shows a taste (two case studies and two cards); /work shows everything.
+  const rest = bare ? others : others.slice(0, HOME_CARDS);
+  const hidden = others.length - rest.length;
+  const kinds = [...new Set(dict.projects.map((p) => p.status))].map((key) => ({
+    key,
+    label: dict.status[key as keyof typeof dict.status],
+    count: dict.projects.filter((p) => p.status === key).length,
+    icon: statusIcons[key as Project["status"]],
+  }));
 
   return (
     <section id="work" className="sec sec-wash">
       <WorkScroll />
-      <SectionHeader number="01" title={dict.title} lead={dict.lead} />
+      {bare ? null : <SectionHeader number="01" title={dict.title} lead={dict.lead} />}
 
+      {bare ? (
+        <WorkFilter
+          kinds={kinds}
+          copy={
+            locale === "ar"
+              ? { all: "الكل", label: "صفِّ حسب الحالة", showing: "المعروض", of: "من", clear: "إلغاء التصفية" }
+              : { all: "All", label: "Filter by status", showing: "Showing", of: "of", clear: "Clear filter" }
+          }
+        >
       {featured.map((project) => (
         <Featured key={project.id} project={project} dict={dict} locale={locale} />
       ))}
@@ -552,7 +593,38 @@ export default function Work({ dict, github, locale }: WorkProps) {
           <Card key={project.id} project={project} dict={dict} index={index} />
         ))}
       </div>
+        </WorkFilter>
+      ) : (
+        <>
+      {featured.map((project) => (
+        <Featured key={project.id} project={project} dict={dict} locale={locale} />
+      ))}
 
+      <div className="cards">
+        {rest.map((project, index) => (
+          <Card key={project.id} project={project} dict={dict} index={index} />
+        ))}
+      </div>
+        </>
+      )}
+
+      {hidden > 0 ? (
+        <div className="work-next">
+          <ul className="work-next-names">
+            {others.slice(HOME_CARDS).map((p) => (
+              <li key={p.id}>{p.name}</li>
+            ))}
+          </ul>
+          <Link className="work-next-btn" href={locale === "ar" ? "/ar/work" : "/work"}>
+            {locale === "ar" ? `شاهد ${hidden} مشاريع أخرى` : `See ${hidden} more projects`}
+            <span aria-hidden="true">
+              <Icon name="arrowRight" className="size-4 rtl:rotate-180" />
+            </span>
+          </Link>
+        </div>
+      ) : null}
+
+      {bare ? null : (
       <div className="live-block print:hidden">
         <div className="live-head">
           <h3 className="live-lbl">{dict.liveLabel}</h3>
@@ -563,6 +635,7 @@ export default function Work({ dict, github, locale }: WorkProps) {
         </div>
         <GitHubProjects locale={locale} dict={github} />
       </div>
+      )}
     </section>
   );
 }

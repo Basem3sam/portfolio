@@ -75,3 +75,32 @@ export default function SitePreview({ url, label }: SitePreviewProps) {
     </a>
   );
 }
+
+type ScreenshotProps = {
+  src: string;
+  alt: string;
+  /** Address shown in the frame's bar. Plain text: the site is not public. */
+  host: string;
+  /** Short access note at the end of the bar. */
+  note: string;
+};
+
+/**
+ * The same frame for a system visitors cannot open: a screenshot shipped with
+ * the site, not a link.
+ */
+export function Screenshot({ src, alt, host, note }: ScreenshotProps) {
+  return (
+    <figure className="sp sp-static">
+      <figcaption className="sp-bar">
+        <span className="sp-host" dir="ltr">
+          {host}
+        </span>
+        <span className="sp-note">{note}</span>
+      </figcaption>
+      <span className="sp-frame">
+        <img src={src} alt={alt} width={1901} height={978} loading="lazy" decoding="async" />
+      </span>
+    </figure>
+  );
+}

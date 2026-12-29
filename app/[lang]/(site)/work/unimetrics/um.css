@@ -252,3 +252,27 @@
     transition: none;
   }
 }
+
+/* The two screens sit side by side, small enough to take in at a glance.
+   The next section brings its own top padding, so this one adds none below. */
+[data-page="case"] .um-shot.case-sec {
+  padding-block: clamp(24px, 3vw, 40px) 0;
+}
+
+.um-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.um-shot .note {
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+@media (max-width: 759.98px) {
+  .um-shots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

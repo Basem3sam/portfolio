@@ -6,7 +6,8 @@ import WorkKpis from "@/components/sections/WorkPlates";
 import CountUp from "@/components/ui/CountUp";
 import Icon from "@/components/ui/Icon";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { UNIMETRICS_URL } from "@/data/site";
+import { Screenshot } from "@/components/ui/SitePreview";
+import { UNIMETRICS_HOST, UNIMETRICS_LOGIN_SHOT, UNIMETRICS_SHOT } from "@/data/site";
 import { isLocale } from "@/lib/i18n";
 import Explorer from "./Explorer";
 import Flow from "./Flow";
@@ -47,7 +48,7 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
       <section className="case-hero tide" aria-labelledby="h-case">
         <TideCanvas />
         <div className="container">
-          <Link href={lang === "ar" ? "/ar#work" : "/#work"} className="back">
+          <Link href={lang === "ar" ? "/ar/work" : "/work"} className="back">
             <Icon name="arrowLeft" className="size-4 rtl:rotate-180" />
             {t.back}
           </Link>
@@ -64,12 +65,6 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
                 </span>
               </p>
               <p className="cs-intro">{t.intro}</p>
-              <div className="actions">
-                <a className="btn btn-primary" href={UNIMETRICS_URL} target="_blank" rel="noopener noreferrer">
-                  <Icon name="externalLink" className="size-4" />
-                  {t.live}
-                </a>
-              </div>
             </div>
             <div className="case-hero-wall">
               <WorkKpis>
@@ -86,6 +81,16 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
               <p className="lbl note">{t.note}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="case-sec um-sec um-shot">
+        <div className="container">
+          <div className="um-shots">
+            <Screenshot src={UNIMETRICS_LOGIN_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.loginAlt} />
+            <Screenshot src={UNIMETRICS_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.shotAlt} />
+          </div>
+          <p className="lbl note">{t.shotCaption}</p>
         </div>
       </section>
 

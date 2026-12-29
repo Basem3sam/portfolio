@@ -142,3 +142,40 @@
     scale: 1;
   }
 }
+
+/* A shipped screenshot of a private system: no link, no loading state. */
+.sp-static {
+  margin: 0;
+  --sp-ratio: 1901 / 978;
+}
+
+.sp-static .sp-frame img {
+  opacity: 1;
+  scale: 1;
+}
+
+.sp-static:hover {
+  border-color: var(--c-hairline);
+  box-shadow: none;
+}
+
+.sp-note {
+  flex: none;
+  font: 500 0.75rem/1.2 var(--font-mono-body);
+  color: var(--c-muted-text);
+}
+
+/* Keep the whole screen in view in every placement, and let the address and
+   the access note wrap on narrow frames instead of cutting the address. */
+.sp.sp-static .sp-frame {
+  aspect-ratio: 1901 / 978;
+}
+
+.sp-static .sp-bar {
+  flex-wrap: wrap;
+}
+
+.feat .sp-static .sp-note {
+  color: inherit;
+  opacity: 0.8;
+}

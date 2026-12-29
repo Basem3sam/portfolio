@@ -27,7 +27,11 @@ export const PHONE_TEL = "tel:+201123505981";
 export const TROSC_REPO_URL = "https://github.com/Basem3sam/trosc-backend";
 export const TROSC_API_DOCS_URL = "https://github.com/Basem3sam/trosc-backend/blob/HEAD/API.md";
 export const LARAVEL_REPO_URL = "https://github.com/Basem3sam/laravel-ecommerce-app";
-export const UNIMETRICS_URL = "https://unimetrics.suez.edu.eg/";
+/* UniMetrics is reachable by university accounts only, so the site shows a
+   screenshot of it and never links to it. */
+export const UNIMETRICS_HOST = "unimetrics.suez.edu.eg";
+export const UNIMETRICS_SHOT = "/assets/images/projects/unimetrics-dashboard.webp";
+export const UNIMETRICS_LOGIN_SHOT = "/assets/images/projects/unimetrics-login.webp";
 export const SMARTSIM_REPO_URL = "https://github.com/Basem3sam/smartsim-home-automation";
 export const NEUROSCAN_REPO_URL = "https://github.com/Basem3sam/neuroscan-ai";
 export const ZABTHALAHAK_URL = "https://zabthalahak.vercel.app/";

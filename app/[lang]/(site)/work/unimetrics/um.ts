@@ -5,7 +5,10 @@ type Item = [title: string, text: string];
 const en = {
   meta: "UniMetrics case study | Basem Esam",
   back: "Back to work",
-  live: "Open UniMetrics (university access)",
+  access: "University accounts only",
+  loginAlt: "UniMetrics sign-in page (Arabic interface)",
+  shotAlt: "UniMetrics university indicators dashboard (Arabic interface)",
+  shotCaption: "Sign-in and the university dashboard. Accounts are issued by the administration, so there is no public or guest access.",
   status: "In production",
   role: "Backend lead, team of 5",
   intro:
@@ -74,7 +77,10 @@ const en = {
 const ar: typeof en = {
   meta: "دراسة حالة UniMetrics | باسم عصام",
   back: "العودة إلى الأعمال",
-  live: "فتح المنصة (لمنسوبي الجامعة)",
+  access: "دخول لمنسوبي الجامعة فقط",
+  loginAlt: "صفحة تسجيل الدخول في UniMetrics",
+  shotAlt: "لوحة مؤشرات الجامعة في UniMetrics",
+  shotCaption: "صفحة الدخول ولوحة مؤشرات الجامعة. الحسابات تنشئها الإدارة، ولا يوجد دخول عام أو كزائر.",
   status: "قيد التشغيل",
   role: "قائد الباك إند، فريق من 5",
   intro:

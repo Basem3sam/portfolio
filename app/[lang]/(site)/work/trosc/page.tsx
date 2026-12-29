@@ -99,7 +99,7 @@ export default async function TroscCaseStudyPage({ params }: CaseStudyPageProps)
 
   const locale: Locale = lang;
   const t = getTroscDictionary(locale);
-  const backHref = locale === "ar" ? "/ar#work" : "/#work";
+  const backHref = locale === "ar" ? "/ar/work" : "/work";
 
   return (
     <main id="main-content" data-page="case">
