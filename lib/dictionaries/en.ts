@@ -451,6 +451,7 @@ const en = {
     hint: "↑ ↓ navigate · Enter select · Esc close",
     groups: {
       navigate: "Navigate",
+      projects: "Projects",
       actions: "Actions",
       connect: "Connect",
     },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import BackToWork from "@/components/work/BackToWork";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import EndpointExplorer from "@/components/case-study/EndpointExplorer";
@@ -99,7 +99,6 @@ export default async function TroscCaseStudyPage({ params }: CaseStudyPageProps)
 
   const locale: Locale = lang;
   const t = getTroscDictionary(locale);
-  const backHref = locale === "ar" ? "/ar/work" : "/work";
 
   return (
     <main id="main-content" data-page="case">
@@ -107,10 +106,10 @@ export default async function TroscCaseStudyPage({ params }: CaseStudyPageProps)
         <TideCanvas />
 
         <div className="container">
-          <Link href={backHref} className="back">
+          <BackToWork locale={locale}>
             <Icon name="arrowLeft" className="size-4 rtl:rotate-180" />
             {t.back.label}
-          </Link>
+          </BackToWork>
 
           <div className="case-hero-grid">
             <div className="case-hero-copy">

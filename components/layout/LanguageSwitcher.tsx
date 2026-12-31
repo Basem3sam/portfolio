@@ -18,6 +18,8 @@ export default function LanguageSwitcher({
     <Link
       href={href}
       hrefLang={hrefLang}
+      // The other language keeps the filter and the place (see RouteFlow).
+      data-keep-place
       // Switching language is rare, but this link is on every page (twice), and
       // prefetching it fetched the whole other-language page during load.
       prefetch={false}

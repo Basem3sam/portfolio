@@ -403,6 +403,7 @@ const ar: Dictionary = {
     hint: "↑ ↓ للتنقل · Enter للاختيار · Esc للإغلاق",
     groups: {
       navigate: "تنقّل",
+      projects: "المشاريع",
       actions: "إجراءات",
       connect: "تواصل",
     },

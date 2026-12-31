@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import BackToWork from "@/components/work/BackToWork";
 import { notFound } from "next/navigation";
 import TideCanvas from "@/components/sections/TideCanvas";
 import WorkKpis from "@/components/sections/WorkPlates";
@@ -48,10 +48,10 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
       <section className="case-hero tide" aria-labelledby="h-case">
         <TideCanvas />
         <div className="container">
-          <Link href={lang === "ar" ? "/ar/work" : "/work"} className="back">
+          <BackToWork locale={lang}>
             <Icon name="arrowLeft" className="size-4 rtl:rotate-180" />
             {t.back}
-          </Link>
+          </BackToWork>
           <div className="case-hero-grid">
             <div className="case-hero-copy">
               <p className="lbl">{t.role}</p>

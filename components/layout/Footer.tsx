@@ -6,6 +6,7 @@ import Icon from "@/components/ui/Icon";
 import Mark from "@/components/ui/Mark";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, MAILTO, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { workHref } from "@/lib/work";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import "./Footer.css";
@@ -15,7 +16,6 @@ type FooterProps = {
 };
 
 const exploreSections = [
-  { hash: "#work", key: "work" },
   { hash: "#experience", key: "experience" },
   { hash: "#stack", key: "stack" },
   { hash: "#about", key: "about" },
@@ -60,6 +60,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
           <nav className="ft-col ft-ex" aria-label={footer.navLabel}>
             <p className="lbl">{footer.exploreLabel}</p>
+            <Link href={workHref(locale)}>{nav.work}</Link>
             {exploreSections.map(({ hash, key }) => (
               <SectionLink key={hash} hash={hash} locale={locale}>
                 {nav[key]}

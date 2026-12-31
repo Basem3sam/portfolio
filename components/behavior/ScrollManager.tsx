@@ -12,6 +12,7 @@ import {
   scrollToPosition,
   scrollToTop,
 } from "@/lib/scroll";
+import { WORK_RETURN_KEY } from "@/lib/work";
 
 // The section's own top padding already clears the floating bar, so the
 // section edge lands under it and the heading sits just below. A fixed
@@ -70,6 +71,15 @@ export default function ScrollManager() {
   // In-page clicks never reach here — they call `preventDefault()` and update
   // the URL with `pushState`, which does not change the pathname.
   useEffect(() => {
+    // A visit to home ends the trip that "Back to work" would resume.
+    if (pathname === "/" || pathname === "/ar" || pathname === "/en") {
+      try {
+        sessionStorage.removeItem(WORK_RETURN_KEY);
+      } catch {
+        /* no storage */
+      }
+    }
+
     const raw = window.location.hash;
     if (!raw || raw === "#" || raw === "#0") return;
 

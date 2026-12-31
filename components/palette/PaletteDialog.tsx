@@ -23,17 +23,18 @@ import {
   type MouseEvent,
 } from "react";
 import Icon, { type IconName } from "@/components/ui/Icon";
-import { CV_PATH, GITHUB_URL, LINKEDIN_URL, MAILTO } from "@/data/site";
+import { CV_PATH, GITHUB_URL, LINKEDIN_URL, MAILTO, PROJECT_INDEX } from "@/data/site";
 import type { Dictionary } from "@/lib/dictionaries/en";
 import { isHomePath, switchLocalePath, type Locale } from "@/lib/i18n";
 import { homeAnchorHref } from "@/lib/scroll";
 import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import { toggleTheme } from "@/lib/theme";
+import { workHref } from "@/lib/work";
 import "./CommandPalette.css";
 
 type PaletteLabels = Dictionary["palette"];
 type NavLabels = Dictionary["nav"];
-type PaletteGroup = "navigate" | "actions" | "connect";
+type PaletteGroup = "navigate" | "projects" | "actions" | "connect";
 
 type PaletteItem = {
   id: string;
@@ -72,7 +73,7 @@ function buildItems(
             keywords: "home top start main basem",
           },
         ]),
-    { id: "work", label: nav.work, group: "navigate", icon: "arrowRight", href: "#work" },
+    { id: "work", label: nav.work, group: "navigate", icon: "arrowRight", href: workHref(locale) },
     { id: "stack", label: nav.stack, group: "navigate", icon: "arrowRight", href: "#stack" },
     { id: "about", label: nav.about, group: "navigate", icon: "arrowRight", href: "#about" },
     {
@@ -84,6 +85,17 @@ function buildItems(
     },
     { id: "contact", label: nav.contact, group: "navigate", icon: "arrowRight", href: "#contact" },
     { id: "links", label: nav.allLinks, group: "navigate", icon: "externalLink", href: linksHref },
+    ...PROJECT_INDEX.map((project) => ({
+      id: `project-${project.id}`,
+      label: (locale === "ar" && project.nameAr) || project.name,
+      group: "projects" as const,
+      icon: "arrowRight" as const,
+      // Case studies have their own page; the rest open at their card.
+      href: project.caseStudy
+        ? `${workHref(locale)}/${project.id}`
+        : workHref(locale, project.id),
+      keywords: `${project.name} ${project.id} project work مشروع`,
+    })),
     {
       id: "theme",
       label: palette.items.theme,
@@ -448,6 +460,7 @@ export default function PaletteDialog({ open, onClose, labels, nav, locale }: Pa
                             }}
                             href={item.href}
                             className={optionClass(index)}
+                            data-keep-place={item.id === "language" || undefined}
                             onClick={() => handleClose()}
                           >
                             <Icon name={item.icon} className={iconClass} />

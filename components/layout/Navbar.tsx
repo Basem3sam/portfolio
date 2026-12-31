@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import ThemeToggle from "@/components/behavior/ThemeToggle";
+import { workHref } from "@/lib/work";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { useCommandPalette } from "@/components/palette/CommandPalette";
 import Icon from "@/components/ui/Icon";
@@ -181,7 +182,7 @@ function SectionAnchor({
   // `/ar`) rather than leaving `#hero` on the address bar.
   const target =
     href === "#work"
-      ? `${locale === "ar" ? "/ar" : ""}/work`
+      ? workHref(locale)
       : href === "#hero"
         ? homeAnchorHref(locale, "")
         : homeAnchorHref(locale, href);

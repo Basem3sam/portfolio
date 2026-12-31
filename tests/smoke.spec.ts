@@ -346,7 +346,8 @@ test("scroll-spy tracks quick scrolling between consecutive sections", async ({ 
 });
 
 test.describe("navbar section links resolve to the home page from any route", () => {
-  const SECTIONS = ["work", "experience", "stack", "about", "contact"] as const;
+  // Work has its own page and is covered in work-nav.spec.ts.
+  const SECTIONS = ["experience", "stack", "about", "contact"] as const;
   // `/links` is intentionally navbar-less, so it is not a navbar case.
   const OFF_HOME_ROUTES = ["/work/trosc", "/ar/work/trosc"];
 
@@ -438,15 +439,15 @@ test.describe("navbar section links resolve to the home page from any route", ()
     await page.goto("/work/trosc");
     await page.waitForLoadState("networkidle");
 
-    await page.locator(NAVIGATOR).locator('a[href="/#work"]:visible').click();
-    await expect(page.locator("#work")).toBeInViewport();
+    await page.locator(NAVIGATOR).locator('a[href="/#experience"]:visible').click();
+    await expect(page.locator("#experience")).toBeInViewport();
 
     await page.goBack();
     await expect(page).toHaveURL(/\/work\/trosc$/);
 
     await page.goForward();
-    await expect(page).toHaveURL(/#work$/);
-    await expect(page.locator("#work")).toBeInViewport();
+    await expect(page).toHaveURL(/#experience$/);
+    await expect(page.locator("#experience")).toBeInViewport();
   });
 
   test("closes the mobile menu and still navigates", async ({ page }) => {

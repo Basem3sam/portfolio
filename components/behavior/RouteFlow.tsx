@@ -127,7 +127,9 @@ export default function RouteFlow() {
       if (/\.[a-z0-9]{2,5}$/i.test(link.pathname) || link.pathname.startsWith("/api/")) return;
 
       event.preventDefault();
-      go(link.pathname + link.search + link.hash);
+      // A language switch is the same page: carry ?type and #p-… across.
+      const place = link.hasAttribute("data-keep-place") ? location : link;
+      go(link.pathname + place.search + place.hash);
     };
 
     document.addEventListener("click", onClick, true);

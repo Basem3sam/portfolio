@@ -3,6 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Icon, { type IconName } from "@/components/ui/Icon";
+import { scrollToImmediate, scrollToPosition } from "@/lib/scroll";
+import { WORK_RESTORE_KEY, WORK_RETURN_KEY } from "@/lib/work";
+
+/** Room left above a card for the floating navbar. */
+const CLEARANCE = 96;
 
 type Kind = { key: string; label: string; count: number; icon: IconName };
 
@@ -35,11 +40,6 @@ export default function WorkFilter({
   const shown = type ? (kinds.find((k) => k.key === type)?.count ?? total) : total;
   const options = [{ key: "", label: copy.all, count: total, icon: "box" as IconName }, ...kinds];
   const current = options.find((o) => o.key === type) ?? options[0];
-
-  useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("type") ?? "";
-    if (kinds.some((k) => k.key === asked)) setType(asked);
-  }, [kinds]);
 
   useLayoutEffect(() => {
     const box = rail.current;
@@ -79,34 +79,150 @@ export default function WorkFilter({
     };
   }, []);
 
-  // A jump to a project must find its card, so a filter that hides it is cleared.
-  // Links are caught on click, before the smooth scroll measures the target:
-  // that scroll does not fire hashchange, and neither does a repeated click.
+  // Everything that brings a reader to this page, or moves them around it:
+  // first load, links (index, navbar, footer, palette), back and forward.
   useEffect(() => {
-    const reveal = (hash: string) => {
-      if (!hash.startsWith("#p-")) return;
-      const card = document.getElementById(hash.slice(1));
-      if (!card || card.offsetParent !== null) return;
+    const path = window.location.pathname;
+    const valid = (key: string | null) => (key && kinds.some((k) => k.key === key) ? key : "");
+    let timer = 0;
+
+    const card = (hash: string) =>
+      hash.startsWith("#p-") ? document.getElementById(hash.slice(1)) : null;
+
+    // Waits a beat so the palette or mobile menu can release the page first.
+    const later = (move: () => void) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(move, 80);
+    };
+    const goTo = (el: HTMLElement) =>
+      scrollToPosition(Math.max(0, el.getBoundingClientRect().top + window.scrollY - CLEARANCE));
+
+    // A project that the current filter hides clears the filter.
+    const reveal = (el: HTMLElement) => {
+      if (el.offsetParent !== null) return;
       flushSync(() => setType(""));
       const url = new URL(window.location.href);
       url.searchParams.delete("type");
       window.history.replaceState(window.history.state, "", url);
     };
+
+    // First load. A link to a project wins over a filter that would hide it.
+    let asked = valid(new URLSearchParams(window.location.search).get("type"));
+    const target = card(window.location.hash);
+    if (target && asked && target.dataset.status !== asked) {
+      asked = "";
+      const url = new URL(window.location.href);
+      url.searchParams.delete("type");
+      window.history.replaceState(window.history.state, "", url);
+    }
+    flushSync(() => setType(asked));
+    // ScrollManager only reacts to a change of path, so a filtered-out card it
+    // could not measure is scrolled to from here.
+    // The page can still be reset to the top while it settles (a language switch
+    // rebuilds the whole layout), so the landing is checked again, until the
+    // reader moves on their own.
+    const checks: number[] = [];
+    const stopChecks = () => checks.forEach((id) => window.clearTimeout(id));
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    inputs.forEach((name) => window.addEventListener(name, stopChecks, { passive: true }));
+    if (target) {
+      [80, 900, 1600].forEach((delay) =>
+        checks.push(
+          window.setTimeout(() => {
+            const top = target.getBoundingClientRect().top;
+            if (Math.abs(top - CLEARANCE) > 24) scrollToImmediate(window.scrollY + top - CLEARANCE);
+          }, delay),
+        ),
+      );
+    }
+
+    // "Back to work" from a case study.
+    let restore: string | null = null;
+    try {
+      restore = sessionStorage.getItem(WORK_RESTORE_KEY);
+    } catch {
+      /* no storage */
+    }
+    if (restore !== null) {
+      const y = Number(restore);
+      later(() => {
+        sessionStorage.removeItem(WORK_RESTORE_KEY);
+        scrollToImmediate(y);
+      });
+    }
+
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.("a[href*='#p-']");
-      if (link instanceof HTMLAnchorElement) reveal(link.hash);
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
+      const url = new URL(link.href);
+      if (url.origin !== window.location.origin) return;
+
+      // Leaving for a case study: remember the filter and the place.
+      if (/\/work\/[^/]+$/.test(url.pathname)) {
+        try {
+          sessionStorage.setItem(
+            WORK_RETURN_KEY,
+            JSON.stringify({ path: path + window.location.search, y: window.scrollY }),
+          );
+        } catch {
+          /* no storage */
+        }
+        return;
+      }
+      if (url.pathname !== path) return;
+
+      const el = card(url.hash);
+      if (el) {
+        event.preventDefault();
+        reveal(el);
+        // Keep the place being left, so Back returns to it.
+        window.history.replaceState({ ...window.history.state, wkY: window.scrollY }, "");
+        const next = new URL(window.location.href);
+        next.hash = url.hash;
+        window.history.pushState({ ...window.history.state, wkY: undefined }, "", next);
+        later(() => goTo(el));
+        return;
+      }
+      // "Work" while already on Work: start over at the top with everything.
+      if (!url.search && !link.getAttribute("href")?.includes("#")) {
+        event.preventDefault();
+        flushSync(() => setType(""));
+        window.history.replaceState({ ...window.history.state, wkY: undefined }, "", path);
+        later(() => scrollToPosition(0));
+      }
     };
+
+    const onPop = (event: PopStateEvent) => {
+      if (window.location.pathname !== path) return;
+      flushSync(() => setType(valid(new URLSearchParams(window.location.search).get("type"))));
+      const y: unknown = event.state?.wkY;
+      const el = card(window.location.hash);
+      if (typeof y === "number") later(() => scrollToImmediate(y));
+      else if (el) later(() => goTo(el));
+    };
+
+    // An address typed or edited by hand.
     const onHash = () => {
-      reveal(window.location.hash);
-      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+      const el = card(window.location.hash);
+      if (!el) return;
+      reveal(el);
+      later(() => goTo(el));
     };
-    document.addEventListener("click", onClick, true);
+
+    // On window, in the capture phase: ahead of the router's own link handling.
+    window.addEventListener("click", onClick, true);
+    window.addEventListener("popstate", onPop);
     window.addEventListener("hashchange", onHash);
     return () => {
-      document.removeEventListener("click", onClick, true);
+      window.clearTimeout(timer);
+      stopChecks();
+      inputs.forEach((name) => window.removeEventListener(name, stopChecks));
+      window.removeEventListener("click", onClick, true);
+      window.removeEventListener("popstate", onPop);
       window.removeEventListener("hashchange", onHash);
     };
-  }, []);
+  }, [kinds]);
 
   const pick = (next: string) => {
     if (next === type) return;
