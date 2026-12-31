@@ -1,11 +1,19 @@
 import { expect, test } from "@playwright/test";
+import { PROJECT_INDEX } from "../data/site";
+import { dictionaryProjects } from "./work-projects";
 
 /** Work section (redesign phase 5). Needs a running app. */
 
-test("TROSC is the featured card with its facts; the other four are rows", async ({ page }) => {
+// Home shows the case studies large and the next two projects as cards. It only
+// names the rest, above the "See more" button.
+const caseStudies = new Set(PROJECT_INDEX.filter((p) => p.caseStudy).map((p) => p.id));
+const others = dictionaryProjects("en")
+  .filter(([id]) => !caseStudies.has(id))
+  .map(([, name]) => name);
+
+test("TROSC is featured; two more projects are cards and the rest are named", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("#work article");
-  // 5 projects, plus any live GitHub cards rendered below by GitHubProjects.
   await expect(cards.filter({ hasText: "trosc-backend" }).first()).toBeVisible();
   const featured = cards.filter({ hasText: "trosc-backend" }).first();
   for (const fact of ["100+", "12", "17", "200+"]) {
@@ -16,21 +24,17 @@ test("TROSC is the featured card with its facts; the other four are rows", async
       timeout: 15_000,
     });
   }
-  for (const name of ["store-advisor", "zabthalahak", "laravel-ecommerce-app", "neuroscan-ai"]) {
-    await expect(page.locator("#work h3", { hasText: name })).toHaveCount(1);
-  }
+  await expect(page.locator("#work .cards h3")).toContainText(others.slice(0, 2));
+  await expect(page.locator("#work .work-next-names li")).toHaveText(others.slice(2));
 });
 
 test("only the production project carries the status colour", async ({ page }) => {
   await page.goto("/");
   const trosc = page.locator("#work article").filter({ hasText: "trosc-backend" }).first();
   await expect(trosc.locator("span.text-status")).toContainText("production");
-  for (const name of ["store-advisor", "zabthalahak", "laravel-ecommerce-app", "neuroscan-ai"]) {
-    const row = page
-      .locator("#work article")
-      .filter({ has: page.locator("h3", { hasText: name }) });
-    await expect(row.locator("span.text-status")).toHaveCount(0);
-  }
+  const cards = page.locator("#work .cards article");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.locator("span.text-status")).toHaveCount(0);
 });
 
 test("spotlight follows the pointer, including while the page scrolls under it", async ({
@@ -40,7 +44,7 @@ test("spotlight follows the pointer, including while the page scrolls under it",
   test.skip(browserName !== "chromium", "pointer emulation is only asserted in Chromium");
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const card = page.locator("#work article").nth(1);
+  const card = page.locator("#work article").filter({ hasText: "trosc-backend" }).first();
   await card.scrollIntoViewIfNeeded();
   const mx = () => card.evaluate((el) => (el as HTMLElement).style.getPropertyValue("--mx"));
   // Re-send the move from the card's current position each attempt: the card

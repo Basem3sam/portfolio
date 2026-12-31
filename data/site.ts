@@ -27,6 +27,11 @@ export const PHONE_TEL = "tel:+201123505981";
 export const TROSC_REPO_URL = "https://github.com/Basem3sam/trosc-backend";
 export const TROSC_API_DOCS_URL = "https://github.com/Basem3sam/trosc-backend/blob/HEAD/API.md";
 export const LARAVEL_REPO_URL = "https://github.com/Basem3sam/laravel-ecommerce-app";
+/* Set to true, commit and push on announcement day. */
+export const SHOW_UNIMETRICS: boolean = false;
+
+export const isPublicProject = (id: string) => SHOW_UNIMETRICS || id !== "unimetrics";
+
 /* UniMetrics is reachable by university accounts only, so the site shows a
    screenshot of it and never links to it. */
 export const UNIMETRICS_HOST = "unimetrics.suez.edu.eg";
@@ -42,7 +47,7 @@ export const ZABTHALAHAK_BACKEND_REPO_URL = "https://github.com/Basem3sam/zabtha
  *  dictionary's, so the palette does not ship every description. A test keeps
  *  the two in step. */
 export const PROJECT_INDEX: { id: string; name: string; nameAr?: string; caseStudy?: boolean }[] = [
-  { id: "unimetrics", name: "UniMetrics", caseStudy: true },
+  ...(SHOW_UNIMETRICS ? [{ id: "unimetrics", name: "UniMetrics", caseStudy: true }] : []),
   { id: "trosc", name: "trosc-backend", caseStudy: true },
   { id: "store-advisor", name: "store-advisor" },
   { id: "zabthalahak", name: "zabthalahak", nameAr: "ظبطهالك" },

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SHOW_UNIMETRICS } from "./data/site";
 
 const nextConfig: NextConfig = {
   // The original site was two static files. Keep their old URLs working.
@@ -6,6 +7,15 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/links.html", destination: "/links", permanent: true },
+      ...(SHOW_UNIMETRICS
+        ? []
+        : [
+            {
+              source: "/assets/images/projects/unimetrics-:shot.webp",
+              destination: "/",
+              permanent: false,
+            },
+          ]),
     ];
   },
 

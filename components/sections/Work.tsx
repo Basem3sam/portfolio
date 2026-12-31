@@ -16,6 +16,7 @@ import {
   LARAVEL_REPO_URL,
   NEUROSCAN_REPO_URL,
   SMARTSIM_REPO_URL,
+  PROJECT_INDEX,
   UNIMETRICS_HOST,
   UNIMETRICS_LOGIN_SHOT,
   TROSC_REPO_URL,
@@ -64,6 +65,7 @@ const projectLinks: Record<string, ProjectLinks> = {
 };
 
 const HOME_CARDS = 2;
+const CASE_STUDIES = new Set(PROJECT_INDEX.filter((p) => p.caseStudy).map((p) => p.id));
 
 /** One glyph per state, so the status reads at a glance without a badge. */
 const statusIcons: Record<Project["status"], IconName> = {
@@ -557,9 +559,9 @@ function Card({
 }
 
 export default function Work({ dict, github, locale, bare }: WorkProps & { bare?: boolean }) {
-  // The first two projects get the large treatment and a case study page.
-  const featured = dict.projects.slice(0, 2);
-  const others = dict.projects.slice(2);
+  // Projects with a case study page get the large treatment.
+  const featured = dict.projects.filter((p) => CASE_STUDIES.has(p.id));
+  const others = dict.projects.filter((p) => !CASE_STUDIES.has(p.id));
   // Home shows a taste (two case studies and two cards); /work shows everything.
   const rest = bare ? others : others.slice(0, HOME_CARDS);
   const hidden = others.length - rest.length;

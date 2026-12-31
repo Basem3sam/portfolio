@@ -7,7 +7,12 @@ import CountUp from "@/components/ui/CountUp";
 import Icon from "@/components/ui/Icon";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Screenshot } from "@/components/ui/SitePreview";
-import { UNIMETRICS_HOST, UNIMETRICS_LOGIN_SHOT, UNIMETRICS_SHOT } from "@/data/site";
+import {
+  SHOW_UNIMETRICS,
+  UNIMETRICS_HOST,
+  UNIMETRICS_LOGIN_SHOT,
+  UNIMETRICS_SHOT,
+} from "@/data/site";
 import { isLocale } from "@/lib/i18n";
 import Explorer from "./Explorer";
 import Flow from "./Flow";
@@ -21,6 +26,7 @@ import "./um.css";
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!SHOW_UNIMETRICS) notFound();
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "en";
   const t = getUm(locale);
@@ -40,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UniMetricsCaseStudy({ params }: Props) {
   const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+  if (!SHOW_UNIMETRICS || !isLocale(lang)) notFound();
   const t = getUm(lang);
 
   return (

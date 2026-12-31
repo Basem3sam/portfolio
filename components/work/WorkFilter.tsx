@@ -115,7 +115,8 @@ export default function WorkFilter({
       url.searchParams.delete("type");
       window.history.replaceState(window.history.state, "", url);
     }
-    flushSync(() => setType(asked));
+    // In a microtask: React cannot flush from inside an effect.
+    queueMicrotask(() => flushSync(() => setType(asked)));
     // ScrollManager only reacts to a change of path, so a filtered-out card it
     // could not measure is scrolled to from here.
     // The page can still be reset to the top while it settles (a language switch
