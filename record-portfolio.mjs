@@ -156,22 +156,22 @@ async function main() {
 
   const launchOpts = (extra = {}) => {
     const opts = {
-    headless: HEADLESS,
-    channel: CHANNEL,
-    args: [
-      "--ignore-gpu-blocklist",
-      "--enable-gpu-rasterization",
-      "--enable-zero-copy",
-      "--disable-background-timer-throttling",
-      "--disable-renderer-backgrounding",
-      "--window-size=1536,864",
-    ],
-    viewport: SIZE,
-    deviceScaleFactor: 1,
-    colorScheme: THEME,
-    locale: "en-US",
-    reducedMotion: "no-preference",
-    ...extra,
+      headless: HEADLESS,
+      channel: CHANNEL,
+      args: [
+        "--ignore-gpu-blocklist",
+        "--enable-gpu-rasterization",
+        "--enable-zero-copy",
+        "--disable-background-timer-throttling",
+        "--disable-renderer-backgrounding",
+        "--window-size=1536,864",
+      ],
+      viewport: SIZE,
+      deviceScaleFactor: 1,
+      colorScheme: THEME,
+      locale: "en-US",
+      reducedMotion: "no-preference",
+      ...extra,
     };
     if (SCREEN) {
       // True full screen for OBS: no tabs, no address bar, no taskbar, nothing cut off.
@@ -327,9 +327,11 @@ async function main() {
           const r = 0.08;
           const e = linear
             ? (t) =>
-                t < r ? (t * t) / (2 * r * (1 - r))
-                : t > 1 - r ? 1 - ((1 - t) * (1 - t)) / (2 * r * (1 - r))
-                : (t - r / 2) / (1 - r)
+                t < r
+                  ? (t * t) / (2 * r * (1 - r))
+                  : t > 1 - r
+                    ? 1 - ((1 - t) * (1 - t)) / (2 * r * (1 - r))
+                    : (t - r / 2) / (1 - r)
             : (t) => -(Math.cos(Math.PI * t) - 1) / 2;
           const tick = (now) => {
             const t = Math.min(1, (now - t0) / dur);
@@ -422,7 +424,11 @@ async function main() {
   /* Read a whole section. Arrives at its top, pauses, then glides down in even steps
      chosen so the LAST step ends exactly with the section's bottom edge in view (never
      into the next section), pausing after each step so the animations can be seen. */
-  const tour = async (sec, text, { speed = 340, maxStops = 14, align = true, hold = 1500 } = {}) => {
+  const tour = async (
+    sec,
+    text,
+    { speed = 340, maxStops = 14, align = true, hold = 1500 } = {},
+  ) => {
     if (text) await caption(text);
     const measure = () =>
       sec.first().evaluate((el) => {
@@ -605,7 +611,9 @@ async function main() {
     await page.setContent(
       `<body style="margin:0;background:${THEME === "dark" ? "#0e1522" : "#fbfbfd"}"></body>`,
     );
-    console.log("\n  >>> START YOUR SCREEN RECORDER NOW (Win+Alt+R, with this browser window focused).");
+    console.log(
+      "\n  >>> START YOUR SCREEN RECORDER NOW (Win+Alt+R, with this browser window focused).",
+    );
     for (let i = 10; i > 0; i--) {
       process.stdout.write(`      the page loads in ${i} ...  \r`);
       await sleep(1000);
@@ -633,7 +641,9 @@ async function main() {
   });
   const perf = await page.evaluate(() => document.documentElement.dataset.perf);
   console.log(`  graphics: ${gpu} | perf tier: ${perf}`);
-  if (/swiftshader|llvmpipe|softpipe|software|microsoft basic render|no WebGL2/i.test(String(gpu))) {
+  if (
+    /swiftshader|llvmpipe|softpipe|software|microsoft basic render|no WebGL2/i.test(String(gpu))
+  ) {
     console.warn(
       "  ! The browser is using CPU graphics, so the nebula will be OFF.\n" +
         "    Run again with:  CHANNEL=chrome node record-portfolio.mjs   (needs Google Chrome)",
@@ -754,7 +764,9 @@ async function main() {
     await navClick("work");
     const link = page.locator('a[href$="/work/trosc"]:visible').first();
     // Frame the whole project card so the viewer sees what they are about to open.
-    const card = link.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " feat-wrap ")][1]');
+    const card = link.locator(
+      'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " feat-wrap ")][1]',
+    );
     await frame((await card.count()) ? card : link);
     // If the card is taller than the window, make sure the link itself is comfortably in view.
     const lr = await rectOf(link);

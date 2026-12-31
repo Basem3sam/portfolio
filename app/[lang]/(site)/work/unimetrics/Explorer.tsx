@@ -14,11 +14,23 @@ const ROUTES = [
   ["PUT", "/submissions", ALL, "Save an entry as a draft", "حفظ الإدخال كمسودة"],
   ["POST", "/submissions/:id/submit", ALL, "Send it for review", "إرساله للمراجعة"],
   ["POST", "/submissions/import", ALL, "Preview an Excel import", "معاينة استيراد Excel"],
-  ["GET", "/submissions/review-inbox", ADMINS, "Entries waiting for review", "الإدخالات بانتظار المراجعة"],
+  [
+    "GET",
+    "/submissions/review-inbox",
+    ADMINS,
+    "Entries waiting for review",
+    "الإدخالات بانتظار المراجعة",
+  ],
   ["POST", "/submissions/:id/approve", ADMINS, "Approve an entry", "اعتماد إدخال"],
   ["GET", "/analytics/overview", ADMINS, "University overview", "نظرة عامة على الجامعة"],
   ["GET", "/results/mine", ALL, "Own organization's results", "نتائج الجهة نفسها"],
-  ["PUT", "/results/:indicatorId/override", ADMINS, "Override a result, with a reason", "تعديل نتيجة مع ذكر السبب"],
+  [
+    "PUT",
+    "/results/:indicatorId/override",
+    ADMINS,
+    "Override a result, with a reason",
+    "تعديل نتيجة مع ذكر السبب",
+  ],
   ["GET", "/reports/excel", ALL, "Export to Excel", "تصدير Excel"],
   ["POST", "/indicators", SUPER, "Define a new indicator", "تعريف مؤشر جديد"],
   ["POST", "/periods/:id/reopen", SUPER, "Reopen a closed period", "إعادة فتح فترة مغلقة"],
@@ -36,17 +48,38 @@ const view = (status: string) => `{
   …
 }`;
 const EXAMPLES: [string, string][] = [
-  [`{\n  "indicatorId": 7,\n  "periodId": 3,\n  "values": [\n    { "key": "numerator", "value": 170 },\n    { "key": "denominator", "value": 200 }\n  ]\n}`, view("DRAFT")],
+  [
+    `{\n  "indicatorId": 7,\n  "periodId": 3,\n  "values": [\n    { "key": "numerator", "value": 170 },\n    { "key": "denominator", "value": 200 }\n  ]\n}`,
+    view("DRAFT"),
+  ],
   ["Path: id = 41", view("SUBMITTED")],
-  ["Query: periodId=3\nBody: multipart/form-data\n  file = entries.xlsx", `{\n  "valid": true,\n  "periodId": 3,\n  "organizationId": 2,\n  "totalRows": 12,\n  "errorCount": 0,\n  "items": [ … ],\n  "errors": []\n}`],
+  [
+    "Query: periodId=3\nBody: multipart/form-data\n  file = entries.xlsx",
+    `{\n  "valid": true,\n  "periodId": 3,\n  "organizationId": 2,\n  "totalRows": 12,\n  "errorCount": 0,\n  "items": [ … ],\n  "errors": []\n}`,
+  ],
   ["Query: period=3", `{\n  "items": [ … ],\n  "counts": { … }\n}`],
   ["Path: id = 41", view("APPROVED")],
-  ["Query: periodId=3", `{\n  "overall": { …, "trend": { … } },\n  "tier": { … },\n  "pillars": [ … ]\n}`],
-  ["Query: periodId=3", `{\n  "periodId": 3,\n  "periodStatus": "OPEN",\n  "organizationId": 2,\n  "fromSnapshot": false,\n  "indicators": [ … ]\n}`],
-  [`{\n  "periodId": 3,\n  "value": "0.82",\n  "reason": "Corrected after audit"\n}`, `{\n  "indicatorId": 7,\n  "periodId": 3,\n  "value": "0.82",\n  "reason": "Corrected after audit",\n  "enteredById": 5,\n  "updatedAt": "…"\n}`],
+  [
+    "Query: periodId=3",
+    `{\n  "overall": { …, "trend": { … } },\n  "tier": { … },\n  "pillars": [ … ]\n}`,
+  ],
+  [
+    "Query: periodId=3",
+    `{\n  "periodId": 3,\n  "periodStatus": "OPEN",\n  "organizationId": 2,\n  "fromSnapshot": false,\n  "indicators": [ … ]\n}`,
+  ],
+  [
+    `{\n  "periodId": 3,\n  "value": "0.82",\n  "reason": "Corrected after audit"\n}`,
+    `{\n  "indicatorId": 7,\n  "periodId": 3,\n  "value": "0.82",\n  "reason": "Corrected after audit",\n  "enteredById": 5,\n  "updatedAt": "…"\n}`,
+  ],
   ["Query: period and report options", "Binary .xlsx file"],
-  [`{\n  "standardId": 4,\n  "code": "EX-1",\n  "nameAr": "مؤشر تجريبي",\n  …\n}`, `{\n  "id": 93,\n  "standardId": 4,\n  "code": "EX-1",\n  …\n}`],
-  [`{\n  "reason": "Late data from a faculty"\n}`, `{\n  "id": 3,\n  "academicYear": 2026,\n  "status": "OPEN",\n  …\n}`],
+  [
+    `{\n  "standardId": 4,\n  "code": "EX-1",\n  "nameAr": "مؤشر تجريبي",\n  …\n}`,
+    `{\n  "id": 93,\n  "standardId": 4,\n  "code": "EX-1",\n  …\n}`,
+  ],
+  [
+    `{\n  "reason": "Late data from a faculty"\n}`,
+    `{\n  "id": 3,\n  "academicYear": 2026,\n  "status": "OPEN",\n  …\n}`,
+  ],
 ];
 
 export default function Explorer({ lang }: { lang: "en" | "ar" }) {
@@ -103,7 +136,12 @@ export default function Explorer({ lang }: { lang: "en" | "ar" }) {
               </p>
               {ROUTES.map(([m, p, who], i) =>
                 who.length === g.size ? (
-                  <button key={m + p} type="button" aria-pressed={i === picked} onClick={() => setPicked(i)}>
+                  <button
+                    key={m + p}
+                    type="button"
+                    aria-pressed={i === picked}
+                    onClick={() => setPicked(i)}
+                  >
                     <span className="verb" data-m={m}>
                       {m}
                     </span>
@@ -135,7 +173,9 @@ export default function Explorer({ lang }: { lang: "en" | "ar" }) {
               <li key={r} data-ok={roles.includes(r)} aria-current={r === role}>
                 <span aria-hidden="true">{roles.includes(r) ? "✓" : "✕"}</span>
                 {names[r]}
-                <small className="sr-only">{roles.includes(r) ? t("allowed", "مسموح") : t("not allowed", "ممنوع")}</small>
+                <small className="sr-only">
+                  {roles.includes(r) ? t("allowed", "مسموح") : t("not allowed", "ممنوع")}
+                </small>
               </li>
             ))}
           </ul>
@@ -146,7 +186,9 @@ export default function Explorer({ lang }: { lang: "en" | "ar" }) {
             </figure>
             <figure data-denied={!allowed}>
               <figcaption>
-                {allowed ? t("Example response", "مثال للاستجابة") : t("Response for this role: 403", "استجابة هذا الدور: 403")}
+                {allowed
+                  ? t("Example response", "مثال للاستجابة")
+                  : t("Response for this role: 403", "استجابة هذا الدور: 403")}
               </figcaption>
               <pre dir="ltr">{allowed ? response : denied}</pre>
             </figure>

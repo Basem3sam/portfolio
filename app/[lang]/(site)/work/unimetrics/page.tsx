@@ -7,7 +7,12 @@ import CountUp from "@/components/ui/CountUp";
 import Icon from "@/components/ui/Icon";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Screenshot } from "@/components/ui/SitePreview";
-import { UNIMETRICS_HOST, UNIMETRICS_LOGIN_SHOT, UNIMETRICS_SHOT } from "@/data/site";
+import {
+  SHOW_UNIMETRICS,
+  UNIMETRICS_HOST,
+  UNIMETRICS_LOGIN_SHOT,
+  UNIMETRICS_SHOT,
+} from "@/data/site";
 import { isLocale } from "@/lib/i18n";
 import Explorer from "./Explorer";
 import Flow from "./Flow";
@@ -21,6 +26,7 @@ import "./um.css";
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!SHOW_UNIMETRICS) notFound();
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "en";
   const t = getUm(locale);
@@ -40,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UniMetricsCaseStudy({ params }: Props) {
   const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+  if (!SHOW_UNIMETRICS || !isLocale(lang)) notFound();
   const t = getUm(lang);
 
   return (
@@ -87,8 +93,18 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
       <section className="case-sec um-sec um-shot">
         <div className="container">
           <div className="um-shots">
-            <Screenshot src={UNIMETRICS_LOGIN_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.loginAlt} />
-            <Screenshot src={UNIMETRICS_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.shotAlt} />
+            <Screenshot
+              src={UNIMETRICS_LOGIN_SHOT}
+              host={UNIMETRICS_HOST}
+              note={t.access}
+              alt={t.loginAlt}
+            />
+            <Screenshot
+              src={UNIMETRICS_SHOT}
+              host={UNIMETRICS_HOST}
+              note={t.access}
+              alt={t.shotAlt}
+            />
           </div>
           <p className="lbl note">{t.shotCaption}</p>
         </div>
@@ -122,7 +138,11 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
                 <Reach
                   items={block.items}
                   head={<SectionHeader number={n} title={block.title} lead={block.lead} />}
-                  hint={lang === "ar" ? "مرّر للتنقل بين الأدوار، أو اضغط على أحدها." : "Scroll to move through the roles, or pick one."}
+                  hint={
+                    lang === "ar"
+                      ? "مرّر للتنقل بين الأدوار، أو اضغط على أحدها."
+                      : "Scroll to move through the roles, or pick one."
+                  }
                 />
               ) : block ? (
                 <>

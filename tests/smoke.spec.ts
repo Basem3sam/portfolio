@@ -297,11 +297,15 @@ test("work KPI values align on one line at every width", async ({ page }) => {
     expect(valueLines).toEqual([1, 1, 1, 1, 1]);
   };
 
-  await expectRows([5]);
+  // Retried: right after a resize, a value and its smaller suffix can be at
+  // different sizes for a moment, which reads as a two-line box.
+  const settles = (rows: number[]) => expect(() => expectRows(rows)).toPass({ timeout: 5_000 });
+
+  await settles([5]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expectRows([3, 2]);
+  await settles([3, 2]);
   await page.setViewportSize({ width: 320, height: 568 });
-  await expectRows([3, 2]);
+  await settles([3, 2]);
 });
 
 test("navbar highlights the section navigated to, not the previous one", async ({ page }) => {

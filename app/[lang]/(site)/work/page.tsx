@@ -26,7 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${t.title} | Basem Esam`,
     description: t.lead,
-    alternates: { canonical: url, languages: { en: "/work", ar: "/ar/work", "x-default": "/work" } },
+    alternates: {
+      canonical: url,
+      languages: { en: "/work", ar: "/ar/work", "x-default": "/work" },
+    },
     openGraph: { url, title: t.title, description: t.lead },
   };
 }
@@ -55,7 +58,9 @@ export default async function WorkPage({ params }: Props) {
                 {all.map((p) => (
                   <a key={p.id} href={`#p-${p.id}`}>
                     <strong>{p.name}</strong>
-                    <span data-s={p.status}>{dict.work.status[p.status as keyof typeof dict.work.status]}</span>
+                    <span data-s={p.status}>
+                      {dict.work.status[p.status as keyof typeof dict.work.status]}
+                    </span>
                   </a>
                 ))}
               </nav>

@@ -99,7 +99,38 @@ const ar: Dictionary = {
       academic: "أكاديمي",
     },
     projects: [
-  {"id": "unimetrics", "name": "UniMetrics", "status": "production", "provenance": "فريق من 5، قائد الباك إند", "description": "منصة مؤشرات أداء مستخدمة على مستوى جامعة قناة السويس لتقييم الأداء وفق نموذج وزارة التعليم العالي، وتربط الكليات والإدارات بإدارة الجامعة.", "detail": "92 مؤشرًا و93 عملية REST و29 نموذج بيانات، مع دورة مراجعة وتجميع موزون وتقارير Excel وPDF.", "tech": ["NestJS", "Prisma", "PostgreSQL", "React", "Docker"], "plate": {"caption": "من الإدخال إلى التقرير", "path": [{"label": "الفترة", "note": "فتح فترة التقارير"}, {"label": "الإدخال", "note": "نماذج أو استيراد Excel"}, {"label": "المراجعة", "note": "مراجعة البيانات", "hot": true}, {"label": "التجميع", "note": "درجات موزونة"}, {"label": "التحليلات", "note": "نظرة على الجامعة"}, {"label": "التقارير", "note": "Excel / PDF"}]}, "org": "جامعة قناة السويس", "period": "نوفمبر 2026 – الآن", "stats": [{"value": "92", "label": "مؤشرًا"}, {"value": "30", "label": "جهة"}, {"value": "100+", "label": "عملية REST"}, {"value": "29", "label": "نموذج بيانات"}, {"value": "5", "label": "أفراد في الفريق"}], "actions": ["case"]},
+      {
+        id: "unimetrics",
+        name: "UniMetrics",
+        status: "production",
+        provenance: "فريق من 5، قائد الباك إند",
+        description:
+          "منصة مؤشرات أداء مستخدمة على مستوى جامعة قناة السويس لتقييم الأداء وفق نموذج وزارة التعليم العالي، وتربط الكليات والإدارات بإدارة الجامعة.",
+        detail:
+          "92 مؤشرًا و93 عملية REST و29 نموذج بيانات، مع دورة مراجعة وتجميع موزون وتقارير Excel وPDF.",
+        tech: ["NestJS", "Prisma", "PostgreSQL", "React", "Docker"],
+        plate: {
+          caption: "من الإدخال إلى التقرير",
+          path: [
+            { label: "الفترة", note: "فتح فترة التقارير" },
+            { label: "الإدخال", note: "نماذج أو استيراد Excel" },
+            { label: "المراجعة", note: "مراجعة البيانات", hot: true },
+            { label: "التجميع", note: "درجات موزونة" },
+            { label: "التحليلات", note: "نظرة على الجامعة" },
+            { label: "التقارير", note: "Excel / PDF" },
+          ],
+        },
+        org: "جامعة قناة السويس",
+        period: "نوفمبر 2026 – الآن",
+        stats: [
+          { value: "92", label: "مؤشرًا" },
+          { value: "30", label: "جهة" },
+          { value: "100+", label: "عملية REST" },
+          { value: "29", label: "نموذج بيانات" },
+          { value: "5", label: "أفراد في الفريق" },
+        ],
+        actions: ["case"],
+      },
       {
         id: "trosc",
         name: "trosc-backend",
@@ -181,8 +212,42 @@ const ar: Dictionary = {
         },
         actions: ["live"],
       },
-  {"id": "smartsim", "name": "SmartSim", "status": "academic", "provenance": "مشروع فريق لمادة دراسية", "description": "محاكي منزل ذكي (IoT) له لغة أتمتة خاصة به. نفذت الباك إند ومحرك القواعد وتصميم النظام.", "detail": "محلل لغوي ونحوي ومفسر مكتوبة يدويًا دون eval.", "tech": ["Python", "Flask", "JavaScript"], "plate": {"caption": "مسار القاعدة", "path": [{"label": "lexer", "note": "تقسيم القاعدة"}, {"label": "parser", "note": "بناء الشجرة"}, {"label": "interpreter", "note": "تنفيذ القاعدة"}]}, "actions": ["repo"]},
-  {"id": "eshteghala", "name": "Eshteghala", "status": "development", "provenance": "مستودع خاص", "description": "لعبة مافيا جماعية. أعمل على الباك إند وأدير المشروع.", "detail": "", "tech": ["NestJS", "TypeScript", "Flutter"], "plate": {"caption": "الطبقات", "path": [{"label": "app", "note": "Flutter"}, {"label": "server", "note": "NestJS"}, {"label": "engine", "note": "TypeScript"}]}},
+      {
+        id: "smartsim",
+        name: "SmartSim",
+        status: "academic",
+        provenance: "مشروع فريق لمادة دراسية",
+        description:
+          "محاكي منزل ذكي (IoT) له لغة أتمتة خاصة به. نفذت الباك إند ومحرك القواعد وتصميم النظام.",
+        detail: "محلل لغوي ونحوي ومفسر مكتوبة يدويًا دون eval.",
+        tech: ["Python", "Flask", "JavaScript"],
+        plate: {
+          caption: "مسار القاعدة",
+          path: [
+            { label: "lexer", note: "تقسيم القاعدة" },
+            { label: "parser", note: "بناء الشجرة" },
+            { label: "interpreter", note: "تنفيذ القاعدة" },
+          ],
+        },
+        actions: ["repo"],
+      },
+      {
+        id: "eshteghala",
+        name: "Eshteghala",
+        status: "development",
+        provenance: "مستودع خاص",
+        description: "لعبة مافيا جماعية. أعمل على الباك إند وأدير المشروع.",
+        detail: "",
+        tech: ["NestJS", "TypeScript", "Flutter"],
+        plate: {
+          caption: "الطبقات",
+          path: [
+            { label: "app", note: "Flutter" },
+            { label: "server", note: "NestJS" },
+            { label: "engine", note: "TypeScript" },
+          ],
+        },
+      },
       {
         id: "laravel",
         name: "laravel-ecommerce-app",

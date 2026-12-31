@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { PROJECT_INDEX } from "../data/site";
+import { PROJECT_INDEX, SHOW_UNIMETRICS } from "../data/site";
 import { dictionaryProjects } from "./work-projects";
 
 const openPalette = async (page: Page, query: string) => {
@@ -8,7 +8,8 @@ const openPalette = async (page: Page, query: string) => {
   await page.keyboard.press("Enter");
 };
 const pressed = (page: Page) => page.locator('.wk-rail [aria-pressed="true"]');
-const atTop = (page: Page) => expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBeLessThan(5);
+const atTop = (page: Page) =>
+  expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBeLessThan(5);
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -17,7 +18,7 @@ for (const base of ["", "/ar"]) {
   const work = `${base}/work`;
 
   test.describe(`getting to work (${base || "/en"})`, () => {
-    for (const from of [home, work, `${base}/work/unimetrics`]) {
+    for (const from of [home, work, `${base}/work/trosc`]) {
       test(`navbar, footer and palette all open ${work} from ${from}`, async ({ page }) => {
         const links = [
           () => page.locator(`nav[data-scrolled] a[href="${work}"]:visible`).first().click(),
@@ -40,21 +41,21 @@ for (const base of ["", "/ar"]) {
       await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
       await page.locator(`nav[data-scrolled] a[href="${work}"]:visible`).first().click();
       await expect(page).toHaveURL(new RegExp(`${work}$`));
-      await expect(pressed(page)).toContainText("8");
+      await expect(pressed(page)).toContainText(String(PROJECT_INDEX.length));
       await atTop(page);
     });
 
     test("a link to a filtered-out project shows it", async ({ page }) => {
-      await page.goto(`${work}?type=development#p-unimetrics`);
-      await expect(page.locator("#p-unimetrics")).toBeInViewport();
-      await expect(page).toHaveURL(new RegExp(`${work}#p-unimetrics$`));
+      await page.goto(`${work}?type=development#p-trosc`);
+      await expect(page.locator("#p-trosc")).toBeInViewport();
+      await expect(page).toHaveURL(new RegExp(`${work}#p-trosc$`));
     });
 
     test("the palette finds a project", async ({ page }) => {
       await page.goto(home);
       await page.waitForLoadState("networkidle");
-      await openPalette(page, "unimetrics");
-      await expect(page).toHaveURL(new RegExp(`${work}/unimetrics$`));
+      await openPalette(page, "trosc");
+      await expect(page).toHaveURL(new RegExp(`${work}/trosc$`));
       await openPalette(page, "laravel");
       await expect(page).toHaveURL(new RegExp(`${work}#p-laravel$`));
       await expect(page.locator("#p-laravel")).toBeInViewport();
@@ -74,7 +75,9 @@ for (const base of ["", "/ar"]) {
       await expect(page).toHaveURL(new RegExp(`${work}/trosc$`));
       await page.locator("a.back").click();
       await expect(page).toHaveURL(/type=production$/);
-      await expect.poll(() => page.evaluate((from) => Math.abs(window.scrollY - from), y)).toBeLessThan(40);
+      await expect
+        .poll(() => page.evaluate((from) => Math.abs(window.scrollY - from), y))
+        .toBeLessThan(40);
     });
 
     test("browser back after an index jump returns to the top", async ({ page }) => {
@@ -88,6 +91,13 @@ for (const base of ["", "/ar"]) {
     });
   });
 }
+
+test("UniMetrics is public only when its flag is on", async ({ page }) => {
+  const response = await page.goto("/work/unimetrics");
+  expect(response?.status()).toBe(SHOW_UNIMETRICS ? 200 : 404);
+  await page.goto("/work");
+  await expect(page.locator("#p-unimetrics")).toHaveCount(SHOW_UNIMETRICS ? 1 : 0);
+});
 
 test("changing language keeps the filter and the project", async ({ page }) => {
   await page.goto("/work?type=complete#p-laravel");
