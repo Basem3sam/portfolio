@@ -28,7 +28,7 @@ export const TROSC_REPO_URL = "https://github.com/Basem3sam/trosc-backend";
 export const TROSC_API_DOCS_URL = "https://github.com/Basem3sam/trosc-backend/blob/HEAD/API.md";
 export const LARAVEL_REPO_URL = "https://github.com/Basem3sam/laravel-ecommerce-app";
 /* Set to true, commit and push on announcement day. */
-export const SHOW_UNIMETRICS: boolean = false;
+export const SHOW_UNIMETRICS: boolean = true;
 
 export const isPublicProject = (id: string) => SHOW_UNIMETRICS || id !== "unimetrics";
 
