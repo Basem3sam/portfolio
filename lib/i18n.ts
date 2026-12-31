@@ -8,7 +8,10 @@ export const defaultLocale: Locale = "en";
 
 const publicOnly = (dict: Dictionary): Dictionary => ({
   ...dict,
-  work: { ...dict.work, projects: dict.work.projects.filter((project) => isPublicProject(project.id)) },
+  work: {
+    ...dict.work,
+    projects: dict.work.projects.filter((project) => isPublicProject(project.id)),
+  },
 });
 
 const dictionaries: Record<Locale, Dictionary> = { en: publicOnly(en), ar: publicOnly(ar) };

@@ -54,9 +54,7 @@ const projectLinks: Record<string, ProjectLinks> = {
   trosc: { repo: TROSC_REPO_URL, live: TROSC_URL },
   zabthalahak: {
     live: ZABTHALAHAK_URL,
-    repos: [
-      { href: ZABTHALAHAK_FRONTEND_REPO_URL, label: "viewFrontend" },
-    ],
+    repos: [{ href: ZABTHALAHAK_FRONTEND_REPO_URL, label: "viewFrontend" }],
   },
   unimetrics: { shot: { src: UNIMETRICS_LOGIN_SHOT, host: UNIMETRICS_HOST } },
   smartsim: { repo: SMARTSIM_REPO_URL },
@@ -356,7 +354,13 @@ function Featured({
   const { lead, rest } = splitLead(project.description);
 
   return (
-    <div className="feat-wrap" id={`p-${project.id}`} data-status={project.status} data-px data-pause>
+    <div
+      className="feat-wrap"
+      id={`p-${project.id}`}
+      data-status={project.status}
+      data-px
+      data-pause
+    >
       <Spotlight className="feat spotlight">
         <div className="feat-aurora" aria-hidden="true" />
         <div className="feat-rings" aria-hidden="true" />
@@ -582,31 +586,43 @@ export default function Work({ dict, github, locale, bare }: WorkProps & { bare?
           kinds={kinds}
           copy={
             locale === "ar"
-              ? { all: "الكل", label: "صفِّ حسب الحالة", showing: "المعروض", of: "من", clear: "إلغاء التصفية" }
-              : { all: "All", label: "Filter by status", showing: "Showing", of: "of", clear: "Clear filter" }
+              ? {
+                  all: "الكل",
+                  label: "صفِّ حسب الحالة",
+                  showing: "المعروض",
+                  of: "من",
+                  clear: "إلغاء التصفية",
+                }
+              : {
+                  all: "All",
+                  label: "Filter by status",
+                  showing: "Showing",
+                  of: "of",
+                  clear: "Clear filter",
+                }
           }
         >
-      {featured.map((project) => (
-        <Featured key={project.id} project={project} dict={dict} locale={locale} />
-      ))}
+          {featured.map((project) => (
+            <Featured key={project.id} project={project} dict={dict} locale={locale} />
+          ))}
 
-      <div className="cards">
-        {rest.map((project, index) => (
-          <Card key={project.id} project={project} dict={dict} index={index} />
-        ))}
-      </div>
+          <div className="cards">
+            {rest.map((project, index) => (
+              <Card key={project.id} project={project} dict={dict} index={index} />
+            ))}
+          </div>
         </WorkFilter>
       ) : (
         <>
-      {featured.map((project) => (
-        <Featured key={project.id} project={project} dict={dict} locale={locale} />
-      ))}
+          {featured.map((project) => (
+            <Featured key={project.id} project={project} dict={dict} locale={locale} />
+          ))}
 
-      <div className="cards">
-        {rest.map((project, index) => (
-          <Card key={project.id} project={project} dict={dict} index={index} />
-        ))}
-      </div>
+          <div className="cards">
+            {rest.map((project, index) => (
+              <Card key={project.id} project={project} dict={dict} index={index} />
+            ))}
+          </div>
         </>
       )}
 
@@ -627,16 +643,16 @@ export default function Work({ dict, github, locale, bare }: WorkProps & { bare?
       ) : null}
 
       {bare ? null : (
-      <div className="live-block print:hidden">
-        <div className="live-head">
-          <h3 className="live-lbl">{dict.liveLabel}</h3>
-          <a className="live-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            <span>{dict.viewProfile}</span>
-            <Icon name="arrowRight" className="size-4 rtl:rotate-180" />
-          </a>
+        <div className="live-block print:hidden">
+          <div className="live-head">
+            <h3 className="live-lbl">{dict.liveLabel}</h3>
+            <a className="live-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              <span>{dict.viewProfile}</span>
+              <Icon name="arrowRight" className="size-4 rtl:rotate-180" />
+            </a>
+          </div>
+          <GitHubProjects locale={locale} dict={github} />
         </div>
-        <GitHubProjects locale={locale} dict={github} />
-      </div>
       )}
     </section>
   );

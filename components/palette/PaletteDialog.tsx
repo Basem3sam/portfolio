@@ -91,9 +91,7 @@ function buildItems(
       group: "projects" as const,
       icon: "arrowRight" as const,
       // Case studies have their own page; the rest open at their card.
-      href: project.caseStudy
-        ? `${workHref(locale)}/${project.id}`
-        : workHref(locale, project.id),
+      href: project.caseStudy ? `${workHref(locale)}/${project.id}` : workHref(locale, project.id),
       keywords: `${project.name} ${project.id} project work مشروع`,
     })),
     {

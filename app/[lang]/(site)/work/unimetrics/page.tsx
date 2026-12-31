@@ -93,8 +93,18 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
       <section className="case-sec um-sec um-shot">
         <div className="container">
           <div className="um-shots">
-            <Screenshot src={UNIMETRICS_LOGIN_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.loginAlt} />
-            <Screenshot src={UNIMETRICS_SHOT} host={UNIMETRICS_HOST} note={t.access} alt={t.shotAlt} />
+            <Screenshot
+              src={UNIMETRICS_LOGIN_SHOT}
+              host={UNIMETRICS_HOST}
+              note={t.access}
+              alt={t.loginAlt}
+            />
+            <Screenshot
+              src={UNIMETRICS_SHOT}
+              host={UNIMETRICS_HOST}
+              note={t.access}
+              alt={t.shotAlt}
+            />
           </div>
           <p className="lbl note">{t.shotCaption}</p>
         </div>
@@ -128,7 +138,11 @@ export default async function UniMetricsCaseStudy({ params }: Props) {
                 <Reach
                   items={block.items}
                   head={<SectionHeader number={n} title={block.title} lead={block.lead} />}
-                  hint={lang === "ar" ? "مرّر للتنقل بين الأدوار، أو اضغط على أحدها." : "Scroll to move through the roles, or pick one."}
+                  hint={
+                    lang === "ar"
+                      ? "مرّر للتنقل بين الأدوار، أو اضغط على أحدها."
+                      : "Scroll to move through the roles, or pick one."
+                  }
                 />
               ) : block ? (
                 <>

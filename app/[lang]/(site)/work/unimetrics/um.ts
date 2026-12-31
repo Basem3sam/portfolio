@@ -8,7 +8,8 @@ const en = {
   access: "University accounts only",
   loginAlt: "UniMetrics sign-in page (Arabic interface)",
   shotAlt: "UniMetrics university indicators dashboard (Arabic interface)",
-  shotCaption: "Sign-in and the university dashboard. Accounts are issued by the administration, so there is no public or guest access.",
+  shotCaption:
+    "Sign-in and the university dashboard. Accounts are issued by the administration, so there is no public or guest access.",
   status: "In production",
   role: "Backend lead, team of 5",
   intro:
@@ -35,8 +36,14 @@ const en = {
     title: "Who uses it",
     lead: "Three roles, with closed accounts and no self-registration.",
     items: [
-      ["Organization user", "A college or central department enters values and attaches supporting documents, for its own assigned indicators only."],
-      ["Admin", "University management staff assign indicators, set targets, approve or reject submissions and follow the analysis."],
+      [
+        "Organization user",
+        "A college or central department enters values and attaches supporting documents, for its own assigned indicators only.",
+      ],
+      [
+        "Admin",
+        "University management staff assign indicators, set targets, approve or reject submissions and follow the analysis.",
+      ],
       ["Super admin", "Core management controls everything, including the framework itself."],
     ] as Item[],
   },
@@ -47,7 +54,10 @@ const en = {
       ["Open a period", "Every value belongs to a term or a quarter."],
       ["Enter", "By form or Excel upload, with attachments. It stays a draft until submitted."],
       ["Review", "An admin approves it or rejects it."],
-      ["Aggregate", "A fixed set of calculation methods combines organizations. A manual override needs a reason."],
+      [
+        "Aggregate",
+        "A fixed set of calculation methods combines organizations. A manual override needs a reason.",
+      ],
       ["Roll up", "Indicators build into standards, pillars and an overall index."],
       ["Report", "Dashboards, comparisons, and Excel or PDF export."],
     ] as Item[],
@@ -56,9 +66,18 @@ const en = {
     title: "Design decisions",
     lead: "The rules the backend enforces.",
     items: [
-      ["The framework is data", "Admins add, archive and assign pillars, standards and indicators without a developer."],
-      ["Isolation", "An organization cannot read or change another one's data, even with hand-made requests."],
-      ["Traceability", "Each university number traces to approved entries or a reasoned override, and changes are audit-logged."],
+      [
+        "The framework is data",
+        "Admins add, archive and assign pillars, standards and indicators without a developer.",
+      ],
+      [
+        "Isolation",
+        "An organization cannot read or change another one's data, even with hand-made requests.",
+      ],
+      [
+        "Traceability",
+        "Each university number traces to approved entries or a reasoned override, and changes are audit-logged.",
+      ],
       ["Plain arithmetic", "No AI and no free-form formula editor."],
     ] as Item[],
   },
@@ -80,7 +99,8 @@ const ar: typeof en = {
   access: "دخول لمنسوبي الجامعة فقط",
   loginAlt: "صفحة تسجيل الدخول في UniMetrics",
   shotAlt: "لوحة مؤشرات الجامعة في UniMetrics",
-  shotCaption: "صفحة الدخول ولوحة مؤشرات الجامعة. الحسابات تنشئها الإدارة، ولا يوجد دخول عام أو كزائر.",
+  shotCaption:
+    "صفحة الدخول ولوحة مؤشرات الجامعة. الحسابات تنشئها الإدارة، ولا يوجد دخول عام أو كزائر.",
   status: "قيد التشغيل",
   role: "قائد الباك إند، فريق من 5",
   intro:

@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { scrollToImmediate, scrollToPosition } from "@/lib/scroll";
@@ -47,7 +54,11 @@ export default function WorkFilter({
     const place = () => {
       const on = box.querySelector<HTMLElement>('[aria-pressed="true"]');
       if (!on) return;
-      setThumb({ width: on.offsetWidth, height: on.offsetHeight, translate: `${on.offsetLeft}px ${on.offsetTop}px` });
+      setThumb({
+        width: on.offsetWidth,
+        height: on.offsetHeight,
+        translate: `${on.offsetLeft}px ${on.offsetTop}px`,
+      });
       // On narrow screens the rail scrolls sideways: keep the choice in view.
       const a = on.getBoundingClientRect();
       const b = box.getBoundingClientRect();
@@ -153,7 +164,8 @@ export default function WorkFilter({
     }
 
     const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
       const link = (event.target as Element).closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
       const url = new URL(link.href);
@@ -259,10 +271,21 @@ export default function WorkFilter({
             </button>
           ) : null}
         </div>
-        <div ref={rail} className="wk-rail" role="group" aria-labelledby="wk-filter-label" data-ready={thumb ? "" : undefined}>
+        <div
+          ref={rail}
+          className="wk-rail"
+          role="group"
+          aria-labelledby="wk-filter-label"
+          data-ready={thumb ? "" : undefined}
+        >
           <span className="wk-thumb" style={thumb} aria-hidden="true" />
           {options.map((k) => (
-            <button key={k.key} type="button" aria-pressed={type === k.key} onClick={() => pick(k.key)}>
+            <button
+              key={k.key}
+              type="button"
+              aria-pressed={type === k.key}
+              onClick={() => pick(k.key)}
+            >
               <Icon name={k.icon} className="size-4" />
               {k.label} <b>{k.count}</b>
             </button>

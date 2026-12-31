@@ -12,7 +12,13 @@ function Pain({ kind }: { kind: number }) {
     <svg viewBox="0 0 160 90" aria-hidden="true" className={`um-pain p${kind}`}>
       {kind === 0 &&
         range(30).map((i) => (
-          <circle key={i} cx={12 + ((i * 53) % 137)} cy={10 + ((i * 31) % 71)} r="3.5" style={at(i)} />
+          <circle
+            key={i}
+            cx={12 + ((i * 53) % 137)}
+            cy={10 + ((i * 31) % 71)}
+            r="3.5"
+            style={at(i)}
+          />
         ))}
       {kind === 1 && (
         <g className="shake">
@@ -57,7 +63,10 @@ export function Reach({ items, head, hint }: { items: Items; head: ReactNode; hi
     const pin = stage.current;
     if (!box || !pin || getComputedStyle(pin).position !== "sticky") return null;
     const top = parseFloat(getComputedStyle(pin).top) || 0;
-    return { start: box.getBoundingClientRect().top - top, span: box.offsetHeight - pin.offsetHeight };
+    return {
+      start: box.getBoundingClientRect().top - top,
+      span: box.offsetHeight - pin.offsetHeight,
+    };
   };
 
   useEffect(() => {
@@ -79,7 +88,11 @@ export function Reach({ items, head, hint }: { items: Items; head: ReactNode; hi
 
   const go = (i: number) => {
     const m = measure();
-    if (m) window.scrollTo({ top: window.scrollY + m.start + (m.span * (i + 0.5)) / items.length, behavior: "smooth" });
+    if (m)
+      window.scrollTo({
+        top: window.scrollY + m.start + (m.span * (i + 0.5)) / items.length,
+        behavior: "smooth",
+      });
     else setRole(i);
   };
 
@@ -100,7 +113,11 @@ export function Reach({ items, head, hint }: { items: Items; head: ReactNode; hi
           </ul>
           <div className="um-orgs" aria-hidden="true">
             {range(30).map((i) => (
-              <i key={i} className={role > 0 || i === 8 ? "on" : undefined} style={at((i % 6) + Math.floor(i / 6))} />
+              <i
+                key={i}
+                className={role > 0 || i === 8 ? "on" : undefined}
+                style={at((i % 6) + Math.floor(i / 6))}
+              />
             ))}
           </div>
         </div>

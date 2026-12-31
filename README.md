@@ -36,13 +36,13 @@ The project is built with **Next.js, React, TypeScript, and Tailwind CSS**. It i
 
 ## Explore the site
 
-| Page                                                        | Description                                         |
-| ----------------------------------------------------------- | --------------------------------------------------- |
-| [Portfolio](https://basemesam.me/)                  | Main English portfolio                              |
-| [Arabic portfolio](https://basemesam.me/ar)         | Arabic interface with RTL layout                    |
-| [Links page](https://basemesam.me/links)            | Quick access to selected profiles and contact links |
-| [Trosc case study](https://basemesam.me/work/trosc) | Backend project overview and endpoint explorer      |
-| [Source code](https://github.com/basem3sam/portfolio)       | Browse the repository                               |
+| Page                                                  | Description                                         |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| [Portfolio](https://basemesam.me/)                    | Main English portfolio                              |
+| [Arabic portfolio](https://basemesam.me/ar)           | Arabic interface with RTL layout                    |
+| [Links page](https://basemesam.me/links)              | Quick access to selected profiles and contact links |
+| [Trosc case study](https://basemesam.me/work/trosc)   | Backend project overview and endpoint explorer      |
+| [Source code](https://github.com/basem3sam/portfolio) | Browse the repository                               |
 
 > Routes and deployment URLs are based on the project's documented setup. If the deployment domain or route structure changes, update this table accordingly.
 

@@ -8,7 +8,8 @@ const openPalette = async (page: Page, query: string) => {
   await page.keyboard.press("Enter");
 };
 const pressed = (page: Page) => page.locator('.wk-rail [aria-pressed="true"]');
-const atTop = (page: Page) => expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBeLessThan(5);
+const atTop = (page: Page) =>
+  expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBeLessThan(5);
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -74,7 +75,9 @@ for (const base of ["", "/ar"]) {
       await expect(page).toHaveURL(new RegExp(`${work}/trosc$`));
       await page.locator("a.back").click();
       await expect(page).toHaveURL(/type=production$/);
-      await expect.poll(() => page.evaluate((from) => Math.abs(window.scrollY - from), y)).toBeLessThan(40);
+      await expect
+        .poll(() => page.evaluate((from) => Math.abs(window.scrollY - from), y))
+        .toBeLessThan(40);
     });
 
     test("browser back after an index jump returns to the top", async ({ page }) => {

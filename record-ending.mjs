@@ -146,22 +146,22 @@ async function main() {
 
   const launchOpts = (extra = {}) => {
     const opts = {
-    headless: HEADLESS,
-    channel: CHANNEL,
-    args: [
-      "--ignore-gpu-blocklist",
-      "--enable-gpu-rasterization",
-      "--enable-zero-copy",
-      "--disable-background-timer-throttling",
-      "--disable-renderer-backgrounding",
-      "--window-size=1536,864",
-    ],
-    viewport: SIZE,
-    deviceScaleFactor: 1,
-    colorScheme: THEME,
-    locale: "en-US",
-    reducedMotion: "no-preference",
-    ...extra,
+      headless: HEADLESS,
+      channel: CHANNEL,
+      args: [
+        "--ignore-gpu-blocklist",
+        "--enable-gpu-rasterization",
+        "--enable-zero-copy",
+        "--disable-background-timer-throttling",
+        "--disable-renderer-backgrounding",
+        "--window-size=1536,864",
+      ],
+      viewport: SIZE,
+      deviceScaleFactor: 1,
+      colorScheme: THEME,
+      locale: "en-US",
+      reducedMotion: "no-preference",
+      ...extra,
     };
     if (SCREEN) {
       // True full screen for OBS: no tabs, no address bar, no taskbar, nothing cut off.
@@ -317,9 +317,11 @@ async function main() {
           const r = 0.08;
           const e = linear
             ? (t) =>
-                t < r ? (t * t) / (2 * r * (1 - r))
-                : t > 1 - r ? 1 - ((1 - t) * (1 - t)) / (2 * r * (1 - r))
-                : (t - r / 2) / (1 - r)
+                t < r
+                  ? (t * t) / (2 * r * (1 - r))
+                  : t > 1 - r
+                    ? 1 - ((1 - t) * (1 - t)) / (2 * r * (1 - r))
+                    : (t - r / 2) / (1 - r)
             : (t) => -(Math.cos(Math.PI * t) - 1) / 2;
           const tick = (now) => {
             const t = Math.min(1, (now - t0) / dur);
@@ -412,7 +414,11 @@ async function main() {
   /* Read a whole section. Arrives at its top, pauses, then glides down in even steps
      chosen so the LAST step ends exactly with the section's bottom edge in view (never
      into the next section), pausing after each step so the animations can be seen. */
-  const tour = async (sec, text, { speed = 340, maxStops = 14, align = true, hold = 1500 } = {}) => {
+  const tour = async (
+    sec,
+    text,
+    { speed = 340, maxStops = 14, align = true, hold = 1500 } = {},
+  ) => {
     if (text) await caption(text);
     const measure = () =>
       sec.first().evaluate((el) => {
@@ -608,34 +614,34 @@ async function main() {
   };
 
   if (FROM_LINKS) {
-  /* 6. Link-in-bio page */
-  await safe("links page", async () => {
-    await fadeCaption();
-    await page.goto(`${BASE_URL}/links`, { waitUntil: "load", timeout: 60000 });
-    markStart();
-    await settle();
-    await caption("Plus a link-in-bio page");
-    await sleep(D(1800));
-    // Read the whole page, then come back up.
-    await tour(page.locator(".links2"), null, {
-      speed: SHORT ? 380 : 300,
-      maxStops: SHORT ? 2 : 4,
-      align: false,
-      hold: 600,
-    });
-    await sleep(D(700));
-    // Hover GitHub and TROSC while they are fully on screen.
-    await safe("hover tiles", async () => {
-      await centerOnScreen(page.locator(".lk-tiles").first());
+    /* 6. Link-in-bio page */
+    await safe("links page", async () => {
+      await fadeCaption();
+      await page.goto(`${BASE_URL}/links`, { waitUntil: "load", timeout: 60000 });
+      markStart();
+      await settle();
+      await caption("Plus a link-in-bio page");
+      await sleep(D(1800));
+      // Read the whole page, then come back up.
+      await tour(page.locator(".links2"), null, {
+        speed: SHORT ? 380 : 300,
+        maxStops: SHORT ? 2 : 4,
+        align: false,
+        hold: 600,
+      });
       await sleep(D(700));
-      const tiles = page.locator(".lk-tiles a:visible");
-      for (let i = 0; i < (await tiles.count()); i++) {
-        await glideTo(tiles.nth(i));
-        await sleep(D(1300));
-      }
+      // Hover GitHub and TROSC while they are fully on screen.
+      await safe("hover tiles", async () => {
+        await centerOnScreen(page.locator(".lk-tiles").first());
+        await sleep(D(700));
+        const tiles = page.locator(".lk-tiles a:visible");
+        for (let i = 0; i < (await tiles.count()); i++) {
+          await glideTo(tiles.nth(i));
+          await sleep(D(1300));
+        }
+      });
+      await sleep(D(600));
     });
-    await sleep(D(600));
-  });
   }
 
   /* 7. Easter egg teaser (does NOT reveal the solution) */

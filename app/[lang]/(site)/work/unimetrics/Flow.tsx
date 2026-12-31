@@ -34,7 +34,8 @@ export default function Flow({ items }: { items: [string, string][] }) {
       const step = last ? Math.min(now - last, 100) : 0;
       last = now;
       if (seen && !root.querySelector(":focus-visible")) spent += step;
-      if (ring.current) ring.current.style.strokeDashoffset = String(Math.max(0, 1 - spent / STEP_MS));
+      if (ring.current)
+        ring.current.style.strokeDashoffset = String(Math.max(0, 1 - spent / STEP_MS));
       if (spent >= STEP_MS) setAt((n) => (n + 1) % count);
       else frame = requestAnimationFrame(tick);
     };

@@ -24,7 +24,12 @@ export default function SectionNav({ label }: { label: string }) {
     // The active section is the last one whose top has passed the middle of the screen.
     const update = () => {
       frame = 0;
-      setNow(list.reduce((last, s, i) => (s.el.getBoundingClientRect().top < window.innerHeight / 2 ? i : last), -1));
+      setNow(
+        list.reduce(
+          (last, s, i) => (s.el.getBoundingClientRect().top < window.innerHeight / 2 ? i : last),
+          -1,
+        ),
+      );
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(update);

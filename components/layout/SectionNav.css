@@ -1,8 +1,66 @@
-.sec-rail{position:fixed;inset-inline-end:18px;top:50%;translate:0 -50%;z-index:20;display:none;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.sec-rail[data-on="true"]{opacity:1;visibility:visible}
-.sec-rail button{position:relative;display:grid;place-items:center;width:24px;height:24px;padding:0;background:none;border:0;cursor:pointer;color:inherit}
-.sec-rail button::before{content:"";width:8px;height:8px;border-radius:8px;background:color-mix(in srgb,currentColor 28%,transparent);transition:height .25s,background .25s}
-.sec-rail button[aria-current="true"]::before{height:22px;background:var(--c-secondary)}
-.sec-rail span{position:absolute;inset-inline-end:30px;white-space:nowrap;padding:4px 10px;font-size:.8125rem;border:1px solid var(--c-hairline);border-radius:6px;background:var(--c-page);opacity:0;pointer-events:none}
-.sec-rail button:hover span,.sec-rail button:focus-visible span{opacity:1}
-@media (min-width:1280px){.sec-rail{display:flex}}
+.sec-rail {
+  position: fixed;
+  inset-inline-end: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.sec-rail[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.sec-rail button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.sec-rail button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  transition:
+    height 0.25s,
+    background 0.25s;
+}
+.sec-rail button[aria-current="true"]::before {
+  height: 22px;
+  background: var(--c-secondary);
+}
+.sec-rail span {
+  position: absolute;
+  inset-inline-end: 30px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: 6px;
+  background: var(--c-page);
+  opacity: 0;
+  pointer-events: none;
+}
+.sec-rail button:hover span,
+.sec-rail button:focus-visible span {
+  opacity: 1;
+}
+@media (min-width: 1280px) {
+  .sec-rail {
+    display: flex;
+  }
+}
